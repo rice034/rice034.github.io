@@ -61,6 +61,9 @@ window.page_init = function(){
         lastClickedX = x; lastClickedY = y;
 
     });
+    canvas.addEventListener("mouseleave", function(event){
+        mousedown = false; lastClickedX=-1; lastClickedY=-1;
+    });
     canvas.addEventListener('mousemove', function(event){
         if(mousedown){
             var rect = canvas.getBoundingClientRect();

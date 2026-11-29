@@ -6,8 +6,12 @@
 /imgs/gallery/traffic_cone.png
 /imgs/gallery/burgersim/bread.png
 /imgs/gallery/burgersim/brioche.png
+/imgs/gallery/burgersim/ciabatta.png
+/imgs/gallery/burgersim/pineapplebun.png
 /imgs/gallery/burgersim/plate.png
 /imgs/gallery/burgersim/potatobun.png
+/imgs/gallery/burgersim/pretzelbun.png
+/imgs/gallery/burgersim/whitebreadslice.png
 /imgs/badges/github.png
 /imgs/posters/poster1.gif
 /imgs/posters/poster2.gif

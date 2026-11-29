@@ -8,18 +8,22 @@ var g;
 var bi;
 var imgsToLoad = [];
 var itms = [];
+var htmlLoaded = false;
+var hintBuffer = 0;
+var tool = "drag";
 window.page_init = function(){
-    utils.xhr_fetch("./imglist.txt", function(err, txt){
+    utils.xhr_fetch("/imglist.txt", function(err, txt){
         if(err){return;}
         var list = txt.split(/\r?\n/).filter(function(line){return line.trim()!==""});
         for(let src of list){
-            if(src.split("/").contains("burgersim")){
+            if(src.split("/").includes("burgersim")){
                 utils.loadImg(src);
             }
         }
         for(var i=0; i<imgsToLoad.length; i++){
             utils.loadImg(imgsToLoad[i]);
         }
+        htmlLoaded = true;
     });
     document.querySelectorAll("#pantry li").forEach(function(item){
         item.addEventListener("click", function(){
@@ -27,6 +31,7 @@ window.page_init = function(){
         });
     });
     bi = document.getElementById("mainCanvas");
+    setTool("grab");
     g = utils.imgGetGraphics(bi);
     setInterval(tick, 100);
     document.querySelectorAll("li, button").forEach(function(btn){
@@ -41,8 +46,18 @@ window.page_init = function(){
         var y = Math.floor((event.clientY-rect.top)*bi.height/rect.height);
         x = Math.min(Math.max(0,x),Math.floor(bi.width)-1);
         y = Math.min(Math.max(0,y),Math.floor(bi.height)-1);
-        canvasHandler("click", x, y);
+        canvasHandler("click_"+(event.button===0?"left":"right"), x, y); //middle click is right click too
     });
+    document.getElementById("wrapperDiv").addEventListener("contextmenu", function(event){event.preventDefault();});
+    bi.addEventListener("mousemove", function(event){
+        var rect = bi.getBoundingClientRect();
+        var x = Math.floor((event.clientX-rect.left)*bi.width/rect.width);
+        var y = Math.floor((event.clientY-rect.top)*bi.height/rect.height);
+        x = Math.min(Math.max(0,x),Math.floor(bi.width)-1);
+        y = Math.min(Math.max(0,y),Math.floor(bi.height)-1);
+        canvasHandler("move", x, y);
+    });
+    bi.addEventListener("mouseleave", function(event){document.getElementById("hintLbl").innerHTML = "Pointing at:<br>(none)";});
     bi.addEventListener("mouseup", function(event){
         var rect = bi.getBoundingClientRect();
         var x = Math.floor((event.clientX-rect.left)*bi.width/rect.width);
@@ -70,19 +85,47 @@ window.clickHandler = function(str){
     str=str.toLowerCase();
     console.log("'"+str+"' clicked");
     switch(str){
-        case "brioche": case "potato bun": case "sourdough bread":
+        case "bin": if(confirm("This will clear everything you have on the counter, not including the built sandwich. Proceed?")){itms=[];} break;
+        case "brioche": case "potato bun": case "ciabatta":
         case "white bread slice": case "pretzel bun": case "pineapple bun":
+            itms.push(new Ingredient(str, "/imgs/gallery/burgersim/"+str.replaceAll(" ","")+".png"));
+            itms[itms.length-1].setPos(-1, -1);
             break;
     }
 }
 window.canvasHandler = function(type,x,y){
+    if(type=="move"){
+        if(hintBuffer>0){return;}
+        var biHeight = bi.height;
+        for(var i=itms.length-1; i>=0; i--){
+            var itm = itms[i];
+            if(itm.selected(x, y)){
+                document.getElementById("hintLbl").innerHTML = "Pointing at:<br>" + itm.id.toUpperCase();
+                hintBuffer = 1;
+                return;
+            }
+        };
+        document.getElementById("hintLbl").innerHTML = "Pointing at:<br>(none)";
+        return;
+    }
+    if(type=="click_left"&&tool=="grab"){
+        bi.style.cursor = "grabbing";
+    }
+    if(type=="release"&&tool=="grab"){
+        bi.style.cursor = "grab";
+    }
     console.log("mouse "+type+" ("+x+","+y+")");
+}
+
+function setTool(str){
+    tool = str;
+    bi.style.cursor = "url('/imgs/gallery/"+str+".png'), "+str+"";
 }
 
 var loaded = false;
 function refresh(){
     if(!loaded){
-        if(utils.imgsLoaded()<imgsToLoad.length){
+        if(!htmlLoaded||utils.imgsLoaded()<imgsToLoad.length){
             return;
         }else{
             loaded=true;
@@ -97,10 +140,14 @@ function refresh(){
     utils.setDrawingColour(g, 'saddlebrown');
     utils.drawRect(g, 0, bi.height-30, bi.width, 30);
     var plateImg = utils.getImg("/imgs/gallery/burgersim/plate.png");
-    utils.drawImg(g, plateImg, {x:1,y:bi.height-50}, 150, null);
+    utils.drawImg(g, plateImg, {x:1,y:bi.height-60}, 180, null);
+    itms.forEach(function(itm){
+        itm.drawImg(g);
+    });
 }
 
 function tick(){
+    if(hintBuffer>0){hintBuffer--;}
     refresh();
 }
 
@@ -111,8 +158,26 @@ function getFromPantry(str){
 class Ingredient{
     constructor(id, img){
         this.id = id;
-        this.img = img;
+        this.img = utils.getImg(img);
         this.tags = [];
+        this.x = -1000;
+        this.y = -1000;
+    }
+    drawImg(g){
+        if(this.x==undefined||this.y==undefined){return;}
+        utils.drawImg(g, this.img, {
+            x:this.x>=0?this.x:(g.canvas.width+this.x-this.img.width),
+            y:this.y>=0?this.y:(g.canvas.height+this.y-this.img.height)}
+        );
+    }
+    selected(x, y){
+        var itmX = this.x>=0?this.x:this.x+800-this.img.width;
+        var itmY = this.y>=0?this.y:this.y+bi.height-this.img.height;
+        return (x>=itmX&&y>=itmY&&x<=itmX+this.img.width&&y<=itmY+this.img.height);
+    }
+    setPos(x, y){
+        this.x = x;
+        this.y = y;
     }
     setTag(arg, val){
         for(var i=0; i<this.tags.length; i++){
