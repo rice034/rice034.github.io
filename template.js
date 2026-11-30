@@ -63,7 +63,7 @@ function template_init(){
         document.getElementById("template_city").innerHTML = "<i>"+cityStr+"</i>";
         var weather = str.split(";")[1];
         var temp = parseInt(weather.split("|")[1].substring(0, weather.split("|")[1].length-2));
-        document.getElementById("template_weather").innerHTML = temp + weather.split("|")[1].substring(weather.split("|")[1].length-2);
+        document.getElementById("template_weather").innerHTML = "&nbsp;"+temp + weather.split("|")[1].substring(weather.split("|")[1].length-2);
         document.getElementById("template_weatherpic").src = getWeatherImg(weather.split("|")[0]);
     });
     // site nav

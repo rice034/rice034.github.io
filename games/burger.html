@@ -12,7 +12,7 @@
 <template id="pageTemplate">
     <h3> THIS IS UNPLAYABLE YET IT IS STILL A WORK IN PROGRESS</h3>
     <h2 id="loadingLbl">Game Loading...</h2>
-    <div id="wrapperDiv" style="display:none;">
+    <div id="wrapperDiv" style="display:none; font-family:var(--header-font);">
         <div style="display:flex; align-items:center; height:10%;" id="titleDiv"> 
             <div style="flex:1; height:3em; border-top:5px ridge saddlebrown;"></div> 
             <img src="./burger-banner.gif" style="max-width:100%; height:auto; z-index: 9000;">
@@ -31,8 +31,8 @@
         <div id="bottomDiv" style="display: flex; height:9em; max-height:30%;">
         <div class="bottomBins" style="width:30%; border-left: 3px solid saddlebrown;">
             <span align="center" style="width:100%; border-bottom:1px solid saddlebrown"><b>Pantry</b></span>
-            <ul id="pantry" style="overflow-y:scroll; flex:1; scrollbar-color: DarkGoldenrod beige; scrollbar-width: thin;">
-            <li style="cursor:default"><img src="/imgs/gallery/burgersim/bread.png">Bread</li>
+            <ul id="pantry" style="flex:1; overflow-y:scroll; scrollbar-color: DarkGoldenrod beige; scrollbar-width: thin;">
+            <li style="cursor:default; justify-content:center; display:flex;"><img src="/imgs/gallery/burgersim/bread.png">Bread</li>
             <li>Brioche</li>
             <li>Potato bun</li>
             <li>Ciabatta</li>
@@ -45,9 +45,21 @@
             <span align="center"><b>Clear<br>counter</b></span>
             <img id="rubbishBin" onclick="clickHandler('bin');" style="flex:1; max-width:100%;">
         </div> 
-        <div class="bottomBins" style="padding:3px;">
-            <span id="hintLbl" style="text-align:left">Pointing at:<br>(none)</span>
-            <button title="foskd[sd"></button>
+        <div class="bottomBins" style="width:30%; overflow-y:scroll; scrollbar-color: DarkGoldenrod beige; scrollbar-width: thin; ">
+            <span id="hintLbl" style="display: block; min-height: 2.5em; line-height: 1.25em; text-align:left; text-overflow:ellipsis; white-space: nowrap; overflow:hidden; width:90%;"><b>Pointing at:</b><br>(none)</span>
+            <div style="display:grid; grid-template-columns: repeat(auto-fill, 1.5em); grid-auto-rows: 1.5em; gap:4px; margin:4px;">
+                <img class="tools" id="grab" style="background-color: yellow;" src="/imgs/move.png">
+                <img class="tools" src="/imgs/gallery/burgersim/bread.png">
+                <img class="tools" src="/imgs/gallery/burgersim/bread.png">
+                <img class="tools" src="/imgs/gallery/burgersim/bread.png">
+                <img class="tools" src="/imgs/gallery/burgersim/bread.png">
+                <img class="tools" src="/imgs/gallery/burgersim/bread.png">
+                <img class="tools" src="/imgs/gallery/burgersim/bread.png">
+                <img class="tools" src="/imgs/gallery/burgersim/bread.png">
+                <img class="tools" src="/imgs/gallery/burgersim/bread.png">
+                <img class="tools" src="/imgs/gallery/burgersim/bread.png">
+                
+            </div>
         </div>
         </div>
     </div>
@@ -127,7 +139,12 @@
         border:1px solid black;
         background-color:white;
     }
-
+    .tools{
+        background-color: white;
+        width:1.5em; height:1.5em;
+        border: 1px solid black;
+        cursor: pointer;
+    }
 </style>
 <script type="module" src = "/template.js"> </script>
 <script type="module" src = "./burger.js"> </script>

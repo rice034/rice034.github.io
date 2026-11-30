@@ -40,6 +40,13 @@ window.page_init = function(){
             else{clickHandler(btn.id);}
         });
     });
+    document.querySelectorAll(".tools").forEach(function(btn){
+        btn.addEventListener("click", function(){
+            document.querySelectorAll(".tools").forEach(function(btn){btn.style.backgroundColor='white'});
+            btn.style.backgroundColor='yellow';
+            setTool(btn.id);
+        });
+    });
     bi.addEventListener("mousedown", function(event){
         var rect = bi.getBoundingClientRect();
         var x = Math.floor((event.clientX-rect.left)*bi.width/rect.width);
@@ -57,7 +64,7 @@ window.page_init = function(){
         y = Math.min(Math.max(0,y),Math.floor(bi.height)-1);
         canvasHandler("move", x, y);
     });
-    bi.addEventListener("mouseleave", function(event){document.getElementById("hintLbl").innerHTML = "Pointing at:<br>(none)";});
+    bi.addEventListener("mouseleave", function(event){document.getElementById("hintLbl").innerHTML = "<b>Pointing at:</b><br>(none)";});
     bi.addEventListener("mouseup", function(event){
         var rect = bi.getBoundingClientRect();
         var x = Math.floor((event.clientX-rect.left)*bi.width/rect.width);
@@ -75,9 +82,12 @@ window.page_resize = function(){
     wrapperDiv.style.height="calc("+document.getElementById("pageContent").scrollHeight+"px - 4em)";
     mainCanvas.width = 800;
     mainCanvas.height = 800*mainCanvas.getBoundingClientRect().height/mainCanvas.getBoundingClientRect().width;
-    document.getElementById("info_bottom").style.height = 30/mainCanvas.height*mainCanvas.getBoundingClientRect().height+"px";
+    document.getElementById("info_bottom").style.height = 40/mainCanvas.height*mainCanvas.getBoundingClientRect().height+"px";
     bi = document.getElementById("mainCanvas");
     g = utils.imgGetGraphics(bi);
+    itms.forEach(function(itm){
+        if(itm.y+itm.img.height>bi.height){itm.y=-1;}
+    });
     refresh();
 }
 
@@ -89,7 +99,7 @@ window.clickHandler = function(str){
         case "brioche": case "potato bun": case "ciabatta":
         case "white bread slice": case "pretzel bun": case "pineapple bun":
             itms.push(new Ingredient(str, "/imgs/gallery/burgersim/"+str.replaceAll(" ","")+".png"));
-            itms[itms.length-1].setPos(-1, -1);
+            itms[itms.length-1].setPos(-1-utils.randInt(0,100), -1-utils.randInt(0,30));
             break;
     }
 }
@@ -100,26 +110,44 @@ window.canvasHandler = function(type,x,y){
         for(var i=itms.length-1; i>=0; i--){
             var itm = itms[i];
             if(itm.selected(x, y)){
-                document.getElementById("hintLbl").innerHTML = "Pointing at:<br>" + itm.id.toUpperCase();
+                document.getElementById("hintLbl").innerHTML = "<b>Pointing at:</b><br>" + itm.id.toUpperCase();
                 hintBuffer = 1;
                 return;
             }
         };
-        document.getElementById("hintLbl").innerHTML = "Pointing at:<br>(none)";
+        document.getElementById("hintLbl").innerHTML = "<b>Pointing at:</b><br>(none)";
         return;
     }
     if(type=="click_left"&&tool=="grab"){
         bi.style.cursor = "grabbing";
+        for(var i=itms.length-1; i>=0; i--){
+            if(itms[i].selected(x, y)){
+                itms[i].setTag("grabX", x-itms[i].getRealPos().x);
+                itms[i].setTag("grabY", y-itms[i].getRealPos().y);
+                itms[i].setTag("grabbing", true);
+                itms[i].setTag("fallingAccerlation", 0);
+                return;
+            }
+        }
     }
     if(type=="release"&&tool=="grab"){
         bi.style.cursor = "grab";
+        for(var i=itms.length-1; i>=0; i--){
+            if(itms[i].getTag("grabbing")==true){
+                itms[i].setTag("grabbing", false);
+                itms[i].setPos(Math.max(180,-itms[i].getTag("grabX")+x), Math.max(0,-itms[i].getTag("grabY")+y));
+                if(itms[i].x>800-itms[i].img.width){itms[i].x=-1;}
+                if(itms[i].y>bi.height-itms[i].img.height){itms[i].y=-1;}
+                return;
+            }
+        }
     }
     console.log("mouse "+type+" ("+x+","+y+")");
 }
 
 function setTool(str){
     tool = str;
-    bi.style.cursor = "url('/imgs/gallery/"+str+".png'), "+str+"";
+    bi.style.cursor = "url('/imgs/"+str+".png'), "+str+"";
 }
 
 var loaded = false;
@@ -136,19 +164,37 @@ function refresh(){
     }
     utils.clear(g);
     utils.setDrawingColour(g, '#963');
-    utils.fillRect(g, 0, bi.height-30, bi.width, 30);
+    utils.fillRect(g, 0, bi.height-40, bi.width, 40);
     utils.setDrawingColour(g, 'saddlebrown');
-    utils.drawRect(g, 0, bi.height-30, bi.width, 30);
+    utils.drawRect(g, 0, bi.height-40, bi.width, 40);
     var plateImg = utils.getImg("/imgs/gallery/burgersim/plate.png");
     utils.drawImg(g, plateImg, {x:1,y:bi.height-60}, 180, null);
+    for(var i=15; i+15<bi.height-40; i+=25){
+        utils.drawLine(g, {x:180, y:i}, {x:180, y:i+15});
+    }
     itms.forEach(function(itm){
         itm.drawImg(g);
     });
 }
 
 function tick(){
-    if(hintBuffer>0){hintBuffer--;}
     refresh();
+    if(!loaded){return;}
+    if(hintBuffer>0){hintBuffer--;}
+    for(var i=itms.length-1; i>=0; i--){
+        if(itms[i].getRealPos().y+itms[i].img.height<bi.height-30&&itms[i].y>=0){
+            if(!itms[i].getTag("fallingAccerlation")){
+                itms[i].setTag("fallingAccerlation", 1);
+            }
+            itms[i].y += itms[i].getTag("fallingAccerlation");
+            itms[i].setTag("fallingAccerlation", itms[i].getTag("fallingAccerlation")+3);
+            if(itms[i].getRealPos().y+itms[i].img.height>=bi.height-30){
+                itms[i].y = (itms[i].y+itms[i].img.height)-bi.height;
+                itms[i].y = itms[i].y>=0?-1:itms[i].y
+                itms[i].setTag("fallingAccerlation", 0);
+            }
+        }
+    }
 }
 
 function getFromPantry(str){
@@ -165,10 +211,12 @@ class Ingredient{
     }
     drawImg(g){
         if(this.x==undefined||this.y==undefined){return;}
-        utils.drawImg(g, this.img, {
-            x:this.x>=0?this.x:(g.canvas.width+this.x-this.img.width),
+        if(this.getTag("grabbing")){g.globalAlpha = .5;}
+        utils.drawImg(g, this.img,
+            {x:this.x>=0?this.x:(g.canvas.width+this.x-this.img.width),
             y:this.y>=0?this.y:(g.canvas.height+this.y-this.img.height)}
         );
+        g.globalAlpha = 1;
     }
     selected(x, y){
         var itmX = this.x>=0?this.x:this.x+800-this.img.width;
@@ -179,10 +227,13 @@ class Ingredient{
         this.x = x;
         this.y = y;
     }
+    getRealPos(){
+        return {x: this.x>=0?this.x:(800+this.x), y: this.y>=0?this.y:(bi.height+this.y)};
+    }
     setTag(arg, val){
         for(var i=0; i<this.tags.length; i++){
-            if(tags[i].arg==arg){
-                tags[i].val=val;
+            if(this.tags[i].arg==arg){
+                this.tags[i].val=val;
                 return;
             }
         }
@@ -190,11 +241,11 @@ class Ingredient{
     }
     getTag(arg){
         for(var i=0; i<this.tags.length; i++){
-            if(tags[i].arg==arg){
-                return tags[i].val;
+            if(this.tags[i].arg==arg){
+                return this.tags[i].val;
             }
         }
-        return null;
+        return undefined;
     }
 }
 

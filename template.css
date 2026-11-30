@@ -1,7 +1,7 @@
 :root{
-    --weather-font: "Arial", sans-serif;
-    --header-font: "Cambria", serif;
-    --text-font: "Times New Roman", serif;
+    --weather-font: "Tahoma", sans-serif;
+    --header-font: "Trebuchet MS", "Georgia", serif;
+    --text-font: "Cambria", "Times New Roman", serif;
     --min-width: 48em;
     /* leave bg colour 2 and accent colour 1 as a name */
 }
