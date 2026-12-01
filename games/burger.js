@@ -118,36 +118,53 @@ window.canvasHandler = function(type,x,y){
         document.getElementById("hintLbl").innerHTML = "<b>Pointing at:</b><br>(none)";
         return;
     }
-    if(type=="click_left"&&tool=="grab"){
-        bi.style.cursor = "grabbing";
-        for(var i=itms.length-1; i>=0; i--){
-            if(itms[i].selected(x, y)){
-                itms[i].setTag("grabX", x-itms[i].getRealPos().x);
-                itms[i].setTag("grabY", y-itms[i].getRealPos().y);
-                itms[i].setTag("grabbing", true);
-                itms[i].setTag("fallingAccerlation", 0);
-                return;
-            }
-        }
-    }
     if(type=="release"&&tool=="grab"){
         bi.style.cursor = "grab";
         for(var i=itms.length-1; i>=0; i--){
             if(itms[i].getTag("grabbing")==true){
                 itms[i].setTag("grabbing", false);
-                itms[i].setPos(Math.max(180,-itms[i].getTag("grabX")+x), Math.max(0,-itms[i].getTag("grabY")+y));
+                itms[i].setPos(Math.max(180,x-itms[i].getTag("grabX")), Math.max(0,y-itms[i].getTag("grabY")));
                 if(itms[i].x>800-itms[i].img.width){itms[i].x=-1;}
-                if(itms[i].y>bi.height-itms[i].img.height){itms[i].y=-1;}
+                if(itms[i].getRealPos().y>bi.height-itms[i].img.height){itms[i].y=-1;}
                 return;
             }
+        }
+    }
+    if(type=="click_left"){
+        switch(tool){
+            case "grab":
+                bi.style.cursor = "grabbing";
+                for(var i=itms.length-1; i>=0; i--){
+                    if(itms[i].selected(x, y)){
+                        itms[i].setTag("grabX", x-itms[i].getRealPos().x);
+                        itms[i].setTag("grabY", y-itms[i].getRealPos().y);
+                        itms[i].setTag("grabbing", true);
+                        itms[i].setTag("fallingAccerlation", 0);
+                        return;
+                    }
+                }
+                break;
+            case "removeItem":
+                for(var i=itms.length-1; i>=0; i--){
+                    if(itms[i].selected(x, y)){
+                        itms.splice(i, 1);
+                        return;
+                    }
+                }
+                break;
         }
     }
     console.log("mouse "+type+" ("+x+","+y+")");
 }
 
 function setTool(str){
+    console.log(str);
     tool = str;
-    bi.style.cursor = "url('/imgs/"+str+".png'), "+str+"";
+    switch(str){
+        case "grab":
+            bi.style.cursor = str; return;
+    }
+    bi.style.cursor = "url('/imgs/"+str+"-cursor.png'), default";
 }
 
 var loaded = false;
@@ -228,7 +245,7 @@ class Ingredient{
         this.y = y;
     }
     getRealPos(){
-        return {x: this.x>=0?this.x:(800+this.x), y: this.y>=0?this.y:(bi.height+this.y)};
+        return {x: this.x>=0?this.x:(800+this.x-this.img.width), y: this.y>=0?this.y:(bi.height+this.y-this.img.height)};
     }
     setTag(arg, val){
         for(var i=0; i<this.tags.length; i++){

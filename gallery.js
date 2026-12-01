@@ -10,11 +10,26 @@ window.page_init = function(){
         utils.arr_shuffle(list);
         var area = document.getElementById("contentDiv");
         for(let src of list){
-            var img = document.createElement("img");
+            let img = document.createElement("img");
             img.src = src;
             img.onclick = function(){clickHandler(src, true)};
-            img.style.cursor = clickHandler(src, false)?'pointer':'cursor';
-            area.appendChild(img);
+            img.style.cursor = clickHandler(src, false)?'pointer':'default';
+            img.onload = function(){
+                var spanColumn = img.naturalWidth/8;
+                var spanRow = img.naturalHeight/8; 
+                if(spanColumn>10||spanRow>10){
+                    var max = Math.max(spanColumn, spanRow);
+                    spanColumn=spanColumn/max*10;
+                    spanRow=spanRow/max*10;
+                }
+                img.style.gridColumn = "span "+Math.max(1,Math.round(spanColumn));
+                img.style.gridRow = "span "+ Math.max(1,Math.round(spanRow));
+                /*if(img.naturalHeight<50&&img.naturalWidth<50){img.className="smallPic";}
+                else if(img.naturalHeight*2<=img.naturalWidth){img.className="widePic";}
+                else if(img.naturalHeight>=2*img.naturalWidth){img.className="tallPic";}
+                else{img.className="regPic";}*/
+                area.appendChild(img);
+            }
         }
         //document.getElementById("headerDiv").parentElement.style.background = 'linear-gradient(to bottom, var(--accent-bg1), var(--colour-white))';
     });
