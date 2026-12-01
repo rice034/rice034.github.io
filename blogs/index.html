@@ -10,13 +10,25 @@
 <body>
 <div id="sharedLayout"> </div>
 <template id="pageTemplate">
-    <h1><u>Blogs</u></h1>
-    <p style="padding-bottom:.25em; width:100%; border-bottom: 1px solid var(--colour-darkgrey)">If I ever feel like writing anything? Not really a writer here</p>
-    <h3> Pinned </h3> <div style="width:100%; height:1px; border-top: 1px solid var(--colour-lightgrey);"></div>
+    <h1><u>Blogs & Articles</u></h1>
+    <p style="padding-bottom:.25em; width:100%; border-bottom: 1px solid var(--colour-darkgrey)">
+        If I ever feel like writing anything? Not really a writer here
+        <br><br> <b>Jump to:</b> <br>
+        &emsp;&emsp;☞ <a class="jumpto" href="#pinned">Pinned</a><br>
+        &emsp;&emsp;☞ <a class="jumpto" href="#therest">The rest</a><br>
+    </p>
+    <h3 id="pinned"> Pinned </h3> <div style="width:100%; height:1px; border-top: 1px solid var(--colour-lightgrey);"></div>
     <a class="itembox" data-img="/imgs/gallery/file.png" data-title="First blog!!" data-text="22 Nov 2026" data-link="./1.html"></a>
-    <h3> The rest </h3> <div style="width:100%; height:1px; border-top: 1px solid var(--colour-lightgrey);"></div>
+    <a class="itembox" data-img="/imgs/gallery/file.png" data-title="Help with this site & System requirements" data-text="1 Dec 2026" data-link="./3.html"></a>
+    <h3 id="therest"> The rest </h3> <div style="width:100%; height:1px; border-top: 1px solid var(--colour-lightgrey);"></div>
     <a class="itembox" data-img="/imgs/gallery/file.png" data-title="Game update: Burger Simulator" data-text="27 Nov 2026" data-link="./2.html"></a>
 </template>
 <script type="module" src = "/template.js"> </script>
+<style>
+    .jumpto:visited, .jumpto:active, .jumpto:hover, .jumpto:link{
+        color: var(--bg-colour1-tint);
+        text-decoration: underline;
+    }
+</style>
 </body>
 </html>

@@ -17,10 +17,15 @@ window.page_init = function(){
             img.onload = function(){
                 var spanColumn = img.naturalWidth/8;
                 var spanRow = img.naturalHeight/8; 
-                if(spanColumn>10||spanRow>10){
+                if(img.src.slice(-4).toLowerCase()!=".gif"&&(spanColumn>12||spanRow>12)){
+                    console.log('x');
+                    spanColumn *= .5;
+                    spanRow *= .5;
+                }
+                if(spanColumn>12||spanRow>12){
                     var max = Math.max(spanColumn, spanRow);
-                    spanColumn=spanColumn/max*10;
-                    spanRow=spanRow/max*10;
+                    spanColumn=spanColumn/max*12;
+                    spanRow=spanRow/max*12;
                 }
                 img.style.gridColumn = "span "+Math.max(1,Math.round(spanColumn));
                 img.style.gridRow = "span "+ Math.max(1,Math.round(spanRow));

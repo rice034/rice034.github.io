@@ -1,32 +1,33 @@
 {
     "name": "/", "contents": [
         {"name": "blogs/", "contents": [
-            {"name": "index.html", "displayName": "(Main page)"},
-            {"name": "1.html", "displayName": "First blog"},
-            {"name": "index.html", "displayName": "Browse more thru the main page!"}
-        ], "displayName": "Blogs?"},
+            {"name": "index.html", "displayName": "(Index page)"},
+            {"name": "index.html#pinned", "displayName": "Pinned"},
+            {"name": "index.html#therest", "displayName": "Misc. Articles"},
+            {"name": "index.html", "displayName": "Browse more thru the index page!"}
+        ], "displayName": "Blogs & Articles"},
 
         {"name": "projects/", "contents": [
-            {"name": "index.html", "displayName": "(Main page)"},
+            {"name": "index.html", "displayName": "(Index page)"},
             {"name": "fishy.html", "displayName": "Fishy F*ckery"},
             {"name": "mahjong_c.html", "displayName": "Mahjong_C"}
         ], "displayName": "Coding Projects"},
         
         {"name": "tools/", "contents":[
-            {"name": "index.html", "displayName": "(Main page)"},
+            {"name": "index.html", "displayName": "(Index page)"},
             {"name": "nameColour.html", "displayName": "Name a colour"},
             {"name": "numconv.html", "displayName": "Number conversion"},
             {"name": "wednesday.html", "displayName": "Is today Wednesday?"}
         ], "displayName": "Tools"},
         
         {"name": "games/", "contents":[
-            {"name": "index.html", "displayName": "(Main page)"},
+            {"name": "index.html", "displayName": "(Index page)"},
             {"name": "blackjack.html", "displayName": "Blackjack+"},
             {"name": "conway.html", "displayName": "Conway's Game of Life"},
             {"name": "burger.html", "displayName": "Burger Sim"}
         ], "displayName": "Games"},
         
-        {"name": "index.html", "displayName": "(Main page)"},
+        {"name": "index.html", "displayName": "(Home page)"},
         {"name": "about.html", "displayName": "About..."},
         {"name": "contact.html", "displayName": "Contact me!"},
         {"name": "credits.html", "displayName": "Credits"},
