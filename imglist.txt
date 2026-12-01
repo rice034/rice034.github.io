@@ -1,6 +1,7 @@
 /imgs/gallery/arrow_right.png
 /imgs/gallery/file.png
 /imgs/gallery/folder.png
+/imgs/gallery/help.png
 /imgs/gallery/mj.png
 /imgs/gallery/move.png
 /imgs/gallery/rick.png

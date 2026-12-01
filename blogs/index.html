@@ -17,10 +17,10 @@
         &emsp;&emsp;☞ <a class="jumpto" href="#pinned">Pinned</a><br>
         &emsp;&emsp;☞ <a class="jumpto" href="#therest">The rest</a><br>
     </p>
-    <h3 id="pinned"> Pinned </h3> <div style="width:100%; height:1px; border-top: 1px solid var(--colour-lightgrey);"></div>
+    <h3 id="pinned" class="subheader"> Pinned </h3> <div style="width:100%; height:1px; border-top: 1px solid var(--colour-lightgrey);"></div>
     <a class="itembox" data-img="/imgs/gallery/file.png" data-title="First blog!!" data-text="22 Nov 2026" data-link="./1.html"></a>
-    <a class="itembox" data-img="/imgs/gallery/file.png" data-title="Help with this site & System requirements" data-text="1 Dec 2026" data-link="./3.html"></a>
-    <h3 id="therest"> The rest </h3> <div style="width:100%; height:1px; border-top: 1px solid var(--colour-lightgrey);"></div>
+    <a class="itembox" data-img="/imgs/gallery/help.png" data-title="System requirements & FAQ" data-text="1 Dec 2026" data-link="./3.html"></a>
+    <h3 id="therest" class="subheader"> The rest </h3> <div style="width:100%; height:1px; border-top: 1px solid var(--colour-lightgrey);"></div>
     <a class="itembox" data-img="/imgs/gallery/file.png" data-title="Game update: Burger Simulator" data-text="27 Nov 2026" data-link="./2.html"></a>
 </template>
 <script type="module" src = "/template.js"> </script>
@@ -28,6 +28,9 @@
     .jumpto:visited, .jumpto:active, .jumpto:hover, .jumpto:link{
         color: var(--bg-colour1-tint);
         text-decoration: underline;
+    }
+    .subheader{
+        scroll-margin-top:7em;
     }
 </style>
 </body>
