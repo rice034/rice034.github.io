@@ -239,12 +239,15 @@ window.btn_bet = function(){
     setBankText();
 }
 window.btn_stand = function(){
+    if(toDraw.length>0){return;}
     stand();
 }
 window.btn_hit = function(){
+    if(toDraw.length>0){return;}
     hit();
 }
 window.btn_split = function(){
+    if(toDraw.length>0){return;}
     if(bank<bet*(BEGINNING_CARDS-1)){
         alert("Insufficient funds to split!");        
         return;
@@ -258,6 +261,7 @@ window.btn_split = function(){
 }
 var doubledDown = false;
 window.btn_doubleDown = function(){
+    if(toDraw.length>0){return;}
     doubleDown_btn.disabled = true;
     if(bank<bet){
         alert("Insufficient funds to double down!");
