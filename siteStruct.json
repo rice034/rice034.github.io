@@ -13,19 +13,15 @@
             {"name": "mahjong_c.html", "displayName": "Mahjong_C"}
         ], "displayName": "Coding Projects"},
         
-        {"name": "tools/", "contents":[
+        {"name": "fidgets/", "contents":[
             {"name": "index.html", "displayName": "(Index page)"},
             {"name": "nameColour.html", "displayName": "Name a colour"},
             {"name": "numconv.html", "displayName": "Number conversion"},
-            {"name": "wednesday.html", "displayName": "Is today Wednesday?"}
-        ], "displayName": "Tools"},
-        
-        {"name": "games/", "contents":[
-            {"name": "index.html", "displayName": "(Index page)"},
+            {"name": "wednesday.html", "displayName": "Is today Wednesday?"},
             {"name": "blackjack.html", "displayName": "Blackjack+"},
             {"name": "conway.html", "displayName": "Conway's Game of Life"},
             {"name": "burger.html", "displayName": "Burger Sim"}
-        ], "displayName": "Games"},
+        ], "displayName": "Fidgets & Stuff"},
         
         {"name": "index.html", "displayName": "(Home page)"},
         {"name": "about.html", "displayName": "About..."},

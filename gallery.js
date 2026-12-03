@@ -29,10 +29,6 @@ window.page_init = function(){
                 }
                 img.style.gridColumn = "span "+Math.max(1,Math.round(spanColumn));
                 img.style.gridRow = "span "+ Math.max(1,Math.round(spanRow));
-                /*if(img.naturalHeight<50&&img.naturalWidth<50){img.className="smallPic";}
-                else if(img.naturalHeight*2<=img.naturalWidth){img.className="widePic";}
-                else if(img.naturalHeight>=2*img.naturalWidth){img.className="tallPic";}
-                else{img.className="regPic";}*/
                 area.appendChild(img);
             }
         }
@@ -48,13 +44,13 @@ window.clickHandler = function(src, enabled){ // return: only works if enabled=f
             break;
             case "/imgs/badges/blackjack.gif": 
             if(!enabled){return true;}
-            window.location.href = "/games/blackjack.html";
+            window.location.href = "/fidgets/blackjack.html";
             break;
         case "/imgs/badges/bs.gif": 
             if(!enabled){return true;}
             window.location.href = "/";
             break;
-        case "/imgs/gallery/rick.png": 
+        case "/imgs/gallery/rick.gif": 
             if(!enabled){return true;}
             window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ", '_blank').focus();
             break;

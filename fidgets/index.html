@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" href="/favicon.ico">
+    <meta charset="UTF-8">
+    <title>Maurice's BS</title>
+    <link rel="stylesheet" href="/template.css">
+    <script type="module" src="/utils.js"></script>
+</head>
+<body>
+<div id="sharedLayout"> </div>
+<template id="pageTemplate">
+    <h1><u>Fidgets & Stuff</u></h1>
+    <p style="padding-bottom:.25em; width:100%; border-bottom: 1px solid var(--colour-darkgrey)">
+        Games, tools, useless little applications that does nothing, you name it, I might have it!
+        <br><br> <b>Jump to:</b> <br>
+        &emsp;&emsp;☞ <a class="jumpto" href="#tools">Tools</a><br>
+        &emsp;&emsp;☞ <a class="jumpto" href="#games">Games</a><br>
+    </p>
+
+    <h3 id="tools" class="subheader" > Tools </h3>
+    Tools at your disposal...
+    <div style="width:100%; height:1px; border-top: 1px solid var(--colour-lightgrey);"></div>
+    <a class="itembox" data-img="./icons/namecolour.gif" data-title="Name a Colour" data-text="Give us a colour and we will try and give you a name best describing it." data-link="./nameColour.html"></a>
+    <a class="itembox" data-img="./icons/numconv.png" data-title="Number Conversion" data-text="Convert your numbers from decimal to binary to Roman numerals to whatever you like." data-link="./numConv.html"></a>
+    <a class="itembox" data-img=./icons/wed.gif" data-title="Is today Wednesday?" data-text="Very useful tool that does what the title says." data-link="./wednesday.html"></a>
+
+    <br>
+    <h3 id="games" class="subheader"> Games </h3> <div style="width:100%; height:1px;"></div>
+    A selection of games to play on your browser!
+    <div style="width:100%; height:1px; border-top: 1px solid var(--colour-lightgrey);"></div>
+    <a class="itembox" data-img="./icons/blackjack.gif" data-title="Blackjack+" data-text="Blackjack, but with a copious amount of customisation!" data-link="./blackjack.html"></a>
+    <a class="itembox" data-img="./icons/conway.gif" data-title="Conway's Game of Life" data-text="The classic zero-player game." data-link="./conway.html"></a>
+    <a class="itembox" data-img="/imgs/gallery/traffic_cone.png" data-title="Burger Simulator" data-text="Coming soon..." data-link="./burger.html"></a>
+
+</template>
+<script type="module" src = "/template.js"> </script>
+<style>
+    .jumpto:visited, .jumpto:active, .jumpto:hover, .jumpto:link{
+        color: var(--bg-colour1-tint);
+        text-decoration: underline;
+    }
+    .subheader{
+        scroll-margin-top:7em;
+    }
+</style>
+</body>
+</html>

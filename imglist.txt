@@ -4,7 +4,6 @@
 /imgs/gallery/help.png
 /imgs/gallery/mj.png
 /imgs/gallery/move.png
-/imgs/gallery/rick.png
 /imgs/gallery/rubbish_bin_16x16.png
 /imgs/gallery/traffic_cone.png
 /imgs/gallery/burgersim/bread.png
@@ -20,6 +19,7 @@
 /imgs/posters/poster2.gif
 /imgs/gallery/burger.gif
 /imgs/gallery/page.gif
+/imgs/gallery/rick.gif
 /imgs/gallery/rubbish_bin.gif
 /imgs/badges/blackjack.gif
 /imgs/badges/bs.gif
