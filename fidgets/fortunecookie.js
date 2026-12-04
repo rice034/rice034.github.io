@@ -3,11 +3,11 @@ import { minContentHeight } from "/template.js";
 var root = getComputedStyle(document.documentElement);
 
 var msgs = [
-    "Would you stop eating all these cookies?", "The fortune you seek is in another cookie.", "Confucius says no.",
+    "Would you stop eating all these cookies?", "The fortune you seek is in another cookie.", "Confucius says: no.",
     "Love is in the air", "Outlook not so good", "Buy a trench coat", "An old acquaintance will re-enter your life.",
-    "This is not real Chinese food y'know", "Give Mum a call.", "Your hard work may or may not pay off.",
+    "This is not real Chinese food y'know", "Give your parents a call.", "Your hard work may or may not pay off.",
     "Your problems will solve themselves with a bit of luck.", "Printer low on ink", "Just keep working hard, and you will pay taxes.",
-    "Dream on! Back to bed you go.", "Just remember, it could be worse.", "Trust me, you will still be miserable with or without your 'dream' job.",
+    "Dream on! Back to bed you go.", "Just remember, it could be worse.", "Trust me, you will be miserable with or without your 'dream' job.",
     "Take a hike, get some sunshine, drink water.", "Fuck you. No fortune for you.", "The solution to your troubles is a billion dollars.", 
     "Don't worry, be happy.", "Injury lawsuits? Call 1-800-5553LAW(529)!", "I'd think twice if I were you.", "Chicken butt",
     "If you love your job, you still have to pay tax.", "Hell nah", "YEEEHAWWW!!", "Third time's the charm, maybe", "Comparison is the thief of joy.",
@@ -15,7 +15,13 @@ var msgs = [
     "The county town of Kent, England is Maidstone.", "The creator of '.gif' files announced it is pronounced as 'gif' and not 'gif'.",
     "Have a little faith in yourself for fuck's sake", "Just move on", "It's whatever", "Do not eat this paper", 
     "Money will never be a concern to you. A lack of money, however...", "Do not rely on a snack for personal advice", 
-    "The answer is down the hallway to the left", "Check your pockets"
+    "The answer is down the hallway to the left", "Check your pockets", "Ask your mum", "It is more joyous to give than to take.",
+    "Confucius says: fuck you", "Confucius says: AAAAAAAAAAARGH", "Confucius says maybe give it a go",
+    "Garbage in, garbage out.", "Ignorance is bliss. Really.", "Don't cross the bridge until you come to it.",
+    "If your problems can be fixed by money, they are not problems.", "Still, could be worse.", "Good things come to those who wait.",
+    "Who the hell actually likes eating these things??", "Don't fret for nothing is certain. Besides death and taxes.",
+    "Before taking a shit, remember to check if there is toilet paper.", "Never gonna give you up, never gonna let you down.",
+    "Young man, there's no need to feel down.", "Before you leave, check if you have everything on you.", "Mind the gap."
 ];
 
 var isFirstCookie = true;
