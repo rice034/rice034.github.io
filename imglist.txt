@@ -1,6 +1,8 @@
 /imgs/gallery/arrow_right.png
+/imgs/gallery/chocolateChipCookie.png
 /imgs/gallery/file.png
 /imgs/gallery/folder.png
+/imgs/gallery/fortunecookie.png
 /imgs/gallery/help.png
 /imgs/gallery/mj.png
 /imgs/gallery/move.png
@@ -18,6 +20,7 @@
 /imgs/posters/poster1.gif
 /imgs/posters/poster2.gif
 /imgs/gallery/burger.gif
+/imgs/gallery/fortunecookie.gif
 /imgs/gallery/page.gif
 /imgs/gallery/rick.gif
 /imgs/gallery/rubbish_bin.gif

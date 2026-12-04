@@ -2,15 +2,56 @@ import * as utils from "/utils.js";
 import { minContentHeight } from "/template.js";
 var root = getComputedStyle(document.documentElement);
 
-window.page_init = function(){
-    tick();
-    setInterval(tick, 1000); //updates per 1000ms i.e. 1s
-}
+var msgs = [
+    "Would you stop eating all these cookies?", "The fortune you seek is in another cookie.", "Confucius says no.",
+    "Love is in the air", "Outlook not so good", "Buy a trench coat", "An old acquaintance will re-enter your life.",
+    "This is not real Chinese food y'know", "Give Mum a call.", "Your hard work may or may not pay off.",
+    "Your problems will solve themselves with a bit of luck.", "Printer low on ink", "Just keep working hard, and you will pay taxes.",
+    "Dream on! Back to bed you go.", "Just remember, it could be worse.", "Trust me, you will still be miserable with or without your 'dream' job.",
+    "Take a hike, get some sunshine, drink water.", "Fuck you. No fortune for you.", "The solution to your troubles is a billion dollars.", 
+    "Don't worry, be happy.", "Injury lawsuits? Call 1-800-5553LAW(529)!", "I'd think twice if I were you.", "Chicken butt",
+    "If you love your job, you still have to pay tax.", "Hell nah", "YEEEHAWWW!!", "Third time's the charm, maybe", "Comparison is the thief of joy.",
+    "Be grateful; nothing is granted.", "Confucius says a slur.", "The message is left blank as an exercise to the reader.", "Don't overwater your plants.",
+    "The county town of Kent, England is Maidstone.", "The creator of '.gif' files announced it is pronounced as 'gif' and not 'gif'.",
+    "Have a little faith in yourself for fuck's sake", "Just move on", "It's whatever", "Do not eat this paper", 
+    "Money will never be a concern to you. A lack of money, however...", "Do not rely on a snack for personal advice", 
+    "The answer is down the hallway to the left", "Check your pockets"
+];
 
-window.page_resize = function(){
-    
-}
+var isFirstCookie = true;
+var inProgress = false;
 
-function tick(){
-    
+window.next = function(){
+    if(inProgress){return;}
+    inProgress = true;
+    var txt = document.getElementById("txt");
+    var txt2 = document.getElementById("txt2");
+    var gif = document.getElementById("gif");
+    txt.innerHTML = "";
+    txt.style.color = "black";
+    txt2.innerHTML = "";
+    if(utils.randInt(1,80)==4 && !isFirstCookie){
+        //Chocolate chip cookie
+        gif.src = "/imgs/gallery/chocolateChipCookie.png";
+        txt2.innerHTML="No fortune cookies for you this time.<br>Here's a choco chip cookie instead.";
+        inProgress = false;
+        return;
+    }
+    isFirstCookie = false;
+    gif.src = "./fortunecookie.gif";
+    setTimeout(function(){
+        if(utils.randInt(1,50)==4){
+            gif.src = "";
+            txt.innerHTML = "You ripped the bloody paper!!";
+            inProgress = false;
+            return;
+        }else{
+            gif.src = "./fortunecookie_paper.png";
+            txt.innerHTML=msgs[utils.randInt(0, msgs.length-1)];
+            if(txt.textContent == "Printer low on ink"){
+                txt.style.color = "silver";
+            }
+            inProgress = false;
+        }
+    }, 1000);
 }
