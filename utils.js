@@ -2,6 +2,13 @@
 /* Strings */
 /////////////
 
+export function alert(str){
+    window.alert(str);
+}
+export function confirm(str){
+    return window.confirm(str);
+}
+
 export function numToDay(num, long=true){
     switch(num){
         case 0: return long? "Sunday":"Sun";

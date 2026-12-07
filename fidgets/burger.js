@@ -11,7 +11,14 @@ var itms = [];
 var htmlLoaded = false;
 var hintBuffer = 0;
 var tool = "drag";
+var burger;
+var lastMouseDown = undefined;
+var curMouseDown = undefined;
+var mouseFrom = undefined;
+var mousedown = false;
+
 window.page_init = function(){
+    burger = new Burger([]);
     utils.xhr_fetch("/imglist.txt", function(err, txt){
         if(err){return;}
         var list = txt.split(/\r?\n/).filter(function(line){return line.trim()!==""});
@@ -42,9 +49,15 @@ window.page_init = function(){
     });
     document.querySelectorAll(".tools").forEach(function(btn){
         btn.addEventListener("click", function(){
-            document.querySelectorAll(".tools").forEach(function(btn){btn.style.backgroundColor='white'});
-            btn.style.backgroundColor='yellow';
-            setTool(btn.id);
+            if(btn.id=="pop" && burger){
+                if(burger.getIngredients().length==0){utils.alert("Nothing to remove!"); return;}
+                burger.pop();
+            }
+            else{
+                document.querySelectorAll(".tools").forEach(function(btn){btn.style.backgroundColor='white'});
+                btn.style.backgroundColor='yellow';
+                setTool(btn.id);
+            }
         });
     });
     bi.addEventListener("mousedown", function(event){
@@ -53,6 +66,10 @@ window.page_init = function(){
         var y = Math.floor((event.clientY-rect.top)*bi.height/rect.height);
         x = Math.min(Math.max(0,x),Math.floor(bi.width)-1);
         y = Math.min(Math.max(0,y),Math.floor(bi.height)-1);
+        mousedown = true;
+        lastMouseDown = curMouseDown;
+        curMouseDown = {x: x, y: y};
+        lastMouseDown = curMouseDown;
         canvasHandler("click_"+(event.button===0?"left":"right"), x, y); //middle click is right click too
     });
     document.getElementById("wrapperDiv").addEventListener("contextmenu", function(event){event.preventDefault();});
@@ -62,9 +79,11 @@ window.page_init = function(){
         var y = Math.floor((event.clientY-rect.top)*bi.height/rect.height);
         x = Math.min(Math.max(0,x),Math.floor(bi.width)-1);
         y = Math.min(Math.max(0,y),Math.floor(bi.height)-1);
+        lastMouseDown = curMouseDown;
+        curMouseDown = {x: x, y: y};
         canvasHandler("move", x, y);
     });
-    bi.addEventListener("mouseleave", function(event){document.getElementById("hintLbl").innerHTML = "<b>Pointing at:</b><br>(none)";});
+    bi.addEventListener("mouseleave", function(event){mousedown = false; document.getElementById("hintLbl").innerHTML = "<b>Pointing at:</b><br>(none)";});
     bi.addEventListener("mouseup", function(event){
         var rect = bi.getBoundingClientRect();
         var x = Math.floor((event.clientX-rect.left)*bi.width/rect.width);
@@ -72,6 +91,7 @@ window.page_init = function(){
         x = Math.min(Math.max(0,x),Math.floor(bi.width)-1);
         y = Math.min(Math.max(0,y),Math.floor(bi.height)-1);
         canvasHandler("release", x, y);
+        mousedown = false;
     });
     g = utils.imgGetGraphics(bi);
 }
@@ -95,7 +115,7 @@ window.clickHandler = function(str){
     str=str.toLowerCase();
     console.log("'"+str+"' clicked");
     switch(str){
-        case "bin": if(confirm("This will clear everything you have on the counter, not including the built sandwich. Proceed?")){itms=[];} break;
+        case "bin": if(utils.confirm("This will clear everything you have on the counter, not including the built sandwich. Proceed?")){itms=[];} break;
         case "brioche": case "potato bun": case "ciabatta":
         case "white bread slice": case "pretzel bun": case "pineapple bun":
             itms.push(new Ingredient(str, "/imgs/gallery/burgersim/"+str.replaceAll(" ","")+".png"));
@@ -107,6 +127,18 @@ window.canvasHandler = function(type,x,y){
     if(type=="move"){
         if(hintBuffer>0){return;}
         var biHeight = bi.height;
+        if(mousedown){
+            switch(tool){
+                case "knife":
+                    if(lastMouseDown){
+                        utils.setDrawingColour(g, "gold");
+                        utils.drawLine(g, {x:lastMouseDown.x-1, y:lastMouseDown.y-1}, {x:x-1, y:y-1},1);
+                        utils.setDrawingColour(g, "orange")
+                        utils.drawLine(g, lastMouseDown, {x:x, y:y},1);
+                    }
+                    break;
+            }
+        }
         for(var i=itms.length-1; i>=0; i--){
             var itm = itms[i];
             if(itm.selected(x, y)){
@@ -144,13 +176,29 @@ window.canvasHandler = function(type,x,y){
                     }
                 }
                 break;
-            case "removeItem":
-                for(var i=itms.length-1; i>=0; i--){
-                    if(itms[i].selected(x, y)){
-                        itms.splice(i, 1);
-                        return;
+                case "removeItem":
+                    for(var i=itms.length-1; i>=0; i--){
+                        if(itms[i].selected(x, y)){
+                            itms.splice(i, 1);
+                            return;
+                        }
                     }
-                }
+                break;
+                case "push":
+                    for(var i=itms.length-1; i>=0; i--){
+                        if(itms[i].selected(x, y)){
+                            var tmp = itms.splice(i, 1)[0];
+                            tmp.x = 90 - Math.max(0,tmp.img.width/2); 
+                            if(burger.ingredients.length==0){
+                                tmp.y = -25;
+                            }else{
+                                tmp.y = burger.ingredients[burger.ingredients.length-1].y - burger.ingredients[burger.ingredients.length-1].img.height*.3;
+                            }
+                            burger.push(tmp);
+                            console.log(burger.ingredients);
+                            return;
+                        }
+                    }
                 break;
         }
     }
@@ -163,6 +211,8 @@ function setTool(str){
     switch(str){
         case "grab":
             bi.style.cursor = str; return;
+        case "push": bi.style.cursor = "url('/imgs/pushToStack-cursor.png'), default"; return;
+        case "knife": bi.style.cursor = "url('/imgs/gallery/burgersim/knife.png'), default"; return;
     }
     bi.style.cursor = "url('/imgs/"+str+"-cursor.png'), default";
 }
@@ -192,6 +242,12 @@ function refresh(){
     itms.forEach(function(itm){
         itm.drawImg(g);
     });
+    //draw burger
+    if(burger && g){ 
+        burger.getIngredients().forEach(function(itm){
+            itm.drawImg(g);
+        });
+    }
 }
 
 function tick(){
@@ -274,4 +330,6 @@ class Burger{
         }
     }
     pop(){this.ingredients.pop();}
+    push(itm){this.ingredients.push(itm);}
+    getIngredients(){return this.ingredients;}
 }

@@ -245,6 +245,7 @@ function numToChi(num){
         lastHadZero = tmp<1000&&!lastHadZero;
         forceZero = false;
     }
+    if(result.length>1 && result.at(-1)=='零'){result = result.slice(0, -1);}
     return result;
   }
    
@@ -358,7 +359,7 @@ function numToRoman(num){
         return undefined;
     }
     var result = "";
-    while(num>1000){
+    while(num>=1000){
         num-=1000;
         result+="M";
     }
@@ -392,12 +393,17 @@ function indToNum(str){
     return result;
 }
 function numToInd(num){
+    function trunc0s(str){
+        return str.replace(/^0+(?=.)/, "");
+    }
     num = num.toString();
     if(num.length<4){return num;}
-    var result = num.substring(num.length-3);
+    var result = trunc0s(num.substring(num.length-3));
+    result = result=="0"?"":result;
     num = num.substring(0, num.length-3);
     for(var i=0; i<ind_arr.length&&num.length>=1; i++){
-        result = (num.length>=2?num.substring(num.length-2):num.charAt(0)) + " " + ind_arr[i] + " " + result;
+        var tmp = trunc0s(num.length>=2?num.substring(num.length-2):num.charAt(0));
+        if(tmp!="0"){result = tmp + " " + ind_arr[i] + " " + result;}
         num = num.substring(0, Math.max(0,num.length-2));
     }
     if(num.length>0){result = num + " shankh " + result;}

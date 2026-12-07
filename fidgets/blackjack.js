@@ -184,7 +184,7 @@ function nextCard(){
 
 window.confirmSettings = function(){
     if(gameStarted){
-        alert("Game in progress - modification of rules not available at this moment.");
+        utils.alert("Game in progress - modification of rules not available at this moment.");
         return;
     }
     HIT_ON_SOFT = document.getElementById("soft").checked;
@@ -197,10 +197,10 @@ window.confirmSettings = function(){
         randTotal += Number(input.value);
         cardProbs.push(Number(input.value));
     });
-    alert("Settings saved!");
+    utils.alert("Settings saved!");
 }
 window.defaultSettings = function(){
-    if(confirm("This will override any custom rules that you might have set; and to put those effects in place, click [Confirm Settings] after default settings are restored. Confirm to proceed?")){
+    if(utils.confirm("This will override any custom rules that you might have set; and to put those effects in place, click [Confirm Settings] after default settings are restored. Confirm to proceed?")){
         setDefault();
     }
 }
@@ -232,7 +232,7 @@ window.btn_bet = function(){
     document.getElementById("bet").value = Math.min(document.getElementById("bet").max, Math.max(document.getElementById("bet").value, document.getElementById("bet").min)); 
     bet = Number(document.getElementById("bet").value);
     if(bank<bet){
-        alert("Insufficient funds - please lower your bet!");
+        utils.alert("Insufficient funds - please lower your bet!");
         return;
     }
     newGame();
@@ -249,11 +249,11 @@ window.btn_hit = function(){
 window.btn_split = function(){
     if(toDraw.length>0){return;}
     if(bank<bet*(BEGINNING_CARDS-1)){
-        alert("Insufficient funds to split!");        
+        utils.alert("Insufficient funds to split!");        
         return;
     }
     if(!canSplit(player[handIdx])){
-        alert("Splitting not available for this hand.");
+        utils.alert("Splitting not available for this hand.");
         return;
     }
     split();
@@ -264,7 +264,7 @@ window.btn_doubleDown = function(){
     if(toDraw.length>0){return;}
     doubleDown_btn.disabled = true;
     if(bank<bet){
-        alert("Insufficient funds to double down!");
+        utils.alert("Insufficient funds to double down!");
         return;
     }
     bank -= bet;
@@ -272,7 +272,7 @@ window.btn_doubleDown = function(){
     doubledDown = true;
     document.getElementById("bet").value = bet;
     if(player.length!=1||player[0].length!=BEGINNING_CARDS){
-        alert("Doubling down not available at this moment.");
+        utils.alert("Doubling down not available at this moment.");
         return;
     }
     hit();
