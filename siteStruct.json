@@ -26,8 +26,9 @@
         
         {"name": "index.html", "displayName": "(Home page)"},
         {"name": "about.html", "displayName": "About..."},
-        {"name": "contact.html", "displayName": "Contact me!"},
+        {"name": "help.html", "displayName": "Help & FAQ"},
         {"name": "credits.html", "displayName": "Credits"},
+        {"name": "contact.html", "displayName": "Contact me!"},
         {"name": "gallery.html", "displayName": "Gallery"}
     ]
 }

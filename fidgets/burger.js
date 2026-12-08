@@ -267,6 +267,13 @@ function tick(){
                 itms[i].setTag("fallingAccerlation", 0);
             }
         }
+        if(itms[i].decay>0){itms[i].decay--;}
+    }
+    var i=0;
+    while(i<itms.length){
+        if(itms[i].decay==0){
+            itms.splice(i);
+        }else{i++;}
     }
 }
 
@@ -275,12 +282,13 @@ function getFromPantry(str){
 }
 
 class Ingredient{
-    constructor(id, img){
+    constructor(id, img, decay=-1){
         this.id = id;
         this.img = utils.getImg(img);
         this.tags = [];
         this.x = -1000;
         this.y = -1000;
+        this.decay = decay;
     }
     drawImg(g){
         if(this.x==undefined||this.y==undefined){return;}
