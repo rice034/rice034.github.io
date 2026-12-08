@@ -5,7 +5,7 @@
             {"name": "index.html#pinned", "displayName": "Pinned"},
             {"name": "index.html#therest", "displayName": "Misc. Articles"},
             {"name": "index.html", "displayName": "Browse more thru the index page!"}
-        ], "displayName": "Journal & Collections"},
+        ], "displayName": "Journals & Collections"},
 
         {"name": "projects/", "contents": [
             {"name": "index.html", "displayName": "(Index page)"},
