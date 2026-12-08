@@ -4,7 +4,7 @@ var root = getComputedStyle(document.documentElement);
 // consts
 var TILING_COUNT = 8;
 var POSTERS_COUNT = 2;
-var THEMES = ["original", "green", "autumn", "winter"];
+var THEMES = ["original", "green", "autumn", "beige"];
 
 if(document.addEventListener){
     document.addEventListener("DOMContentLoaded", loadLayout, false);

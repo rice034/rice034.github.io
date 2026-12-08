@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <title>Maurice's BS</title>
     <link rel="stylesheet" href="/template.css">
-    <script type="module" src="/utils.js"></script>
 </head>
 <body>
 <div id="sharedLayout"> </div>
@@ -19,7 +18,10 @@
 
 </template>
 
-<script type="module" src="/utils.js"> </script>
+<script type="module">
+    import * as utils from "/utils.js";
+    window.utils = utils;
+</script>
 <script type="module" src = "/template.js"> </script>
 </body>
 </html>
