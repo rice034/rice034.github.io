@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" href="/favicon.ico">
+    <meta charset="UTF-8">
+    <title>Maurice's BS</title>
+    <link rel="stylesheet" href="/template.css">
+</head>
+<body>
+<div id="sharedLayout"> </div>
+<template id="pageTemplate">
+    <h1> <u>Sudoku Solver</u></h1> </div> Enter an incomplete & valid Sudoku puzzle and I'll try my best. <br>
+    Click any cell to have it selected, then enter the numeric value on your keyboard. Backspace, delete or 0 to empty the cell. 
+    <br> <br>
+    <div style="display:flex; gap:1em;">
+    <div id="grid" style="border:5px double black; width:23em; aspect-ratio: 1 / 1; display:grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr);"> </div>
+    <div style="display:flex; flex-direction:column; gap:4px;">
+    <button style="width:8em;" onclick='if(utils.confirm("Clear the board?")){reset();}'> Reset board</button>
+    <button style="width:8em;" onclick='solveBtn();'> Solve </button>
+    </div></div>
+</template>
+
+<script type="module">
+    import * as utils from "/utils.js";
+    window.utils = utils;
+</script>
+<script type="module" src = "/template.js"> </script>
+<script type="module" src = "./sudokusolver.js"> </script>
+</body>
+</html>

@@ -21,7 +21,8 @@
             {"name": "fortunecookie.html", "displayName": "Fortune Cookies"},
             {"name": "wednesday.html", "displayName": "Is today Wednesday?"},
             {"name": "namecolour.html", "displayName": "Name a colour"},
-            {"name": "numconv.html", "displayName": "Number conversion"}
+            {"name": "numconv.html", "displayName": "Number conversion"},
+            {"name": "sudokusolver.html", "displayName": "Sudoku Solver"}
         ], "displayName": "Fidgets & Stuff"},
         
         {"name": "index.html", "displayName": "(Home page)"},

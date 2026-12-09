@@ -32,8 +32,8 @@
     --green-header-colour: var(--green-colour-white);
     --green-bg-colour1: rgb(33, 166, 100);
     --green-bg-colour1-tint: LimeGreen;
-    --green-bg-colour2: ForestGreen;
-    --green-bg-colour2-tint: DarkGreen;
+    --green-bg-colour2: DarkGreen;
+    --green-bg-colour2-tint: forestgreen;
     --green-bg-colour-light: rgb(210, 233, 210);
     --green-bg-colour-lighter: rgb(247, 255, 247);
     --green-accent-colour1: DarkOrange;
