@@ -4,83 +4,162 @@
     --text-font: "Cambria", "Times New Roman", serif;
     --min-width: 48em;
     /* leave bg colour 2 and accent colour 1 as a name */
+
+    /* ORIGINAL THEME */
+    --original-colour-white: white;
+    --original-colour-lightgrey: silver;
+    --original-colour-darkgrey: slategrey;
+    --original-colour-black: black;
+    --original-header-colour: var(--original-colour-white);
+    --original-bg-colour1: #124;
+    --original-bg-colour1-tint: #018;
+    --original-bg-colour2: purple;
+    --original-bg-colour2-tint: slateblue;
+    --original-bg-colour-light: #ccd;
+    --original-bg-colour-lighter: #eef;
+    --original-accent-colour1: gold;
+    --original-accent-colour1-tint: yellow;
+    --original-accent-bg1: #ffe;
+    --original-a-colour: blue;
+    --original-a-clicked: purple;
+    --original-colour-black-tint: var(--original-bg-colour1-tint);
+
+    /* GREEN THEME */
+    --green-colour-white: white;
+    --green-colour-lightgrey: silver;
+    --green-colour-darkgrey: SlateGray;
+    --green-colour-black: black;
+    --green-header-colour: var(--green-colour-white);
+    --green-bg-colour1: rgb(33, 166, 100);
+    --green-bg-colour1-tint: LimeGreen;
+    --green-bg-colour2: ForestGreen;
+    --green-bg-colour2-tint: DarkGreen;
+    --green-bg-colour-light: rgb(210, 233, 210);
+    --green-bg-colour-lighter: rgb(247, 255, 247);
+    --green-accent-colour1: DarkOrange;
+    --green-accent-colour1-tint: Orange;
+    --green-accent-bg1: LavenderBlush;
+    --green-a-colour: RoyalBlue;
+    --green-a-clicked: DarkMagenta;
+    --green-colour-black-tint: var(--green-bg-colour2);
+
+    /* AUTUMN THEME */
+    --autumn-colour-white: white;
+    --autumn-colour-lightgrey: silver;
+    --autumn-colour-darkgrey: grey;
+    --autumn-colour-black: black;
+    --autumn-header-colour: var(--autumn-colour-white);
+    --autumn-bg-colour1: darkorange;
+    --autumn-bg-colour1-tint: rgb(218, 94, 0);
+    --autumn-bg-colour2: chocolate;
+    --autumn-bg-colour2-tint: brown;
+    --autumn-bg-colour-light: Moccasin;
+    --autumn-bg-colour-lighter: rgb(255, 251, 245);
+    --autumn-accent-colour1: Turquoise;
+    --autumn-accent-colour1-tint: cyan;
+    --autumn-accent-bg1: AliceBlue;
+    --autumn-a-colour: RoyalBlue;
+    --autumn-a-clicked: DarkMagenta;
+    --autumn-colour-black-tint: var(--autumn-bg-colour2-tint);
+
+    /* BEIGE THEME */
+    --beige-colour-white: white;
+    --beige-colour-lightgrey: silver;
+    --beige-colour-darkgrey: dimgrey;
+    --beige-colour-black: black;
+    --beige-header-colour: var(--beige-colour-white);
+    --beige-bg-colour1: darkgoldenrod;
+    --beige-bg-colour1-tint: goldenrod;
+    --beige-bg-colour2: saddlebrown;
+    --beige-bg-colour2-tint: sienna;
+    --beige-bg-colour-light: wheat;
+    --beige-bg-colour-lighter: rgb(255, 255, 248);
+    --beige-accent-colour1: mediumturquoise;
+    --beige-accent-colour1-tint: aqua;
+    --beige-accent-bg1: paleturquoise;
+    --beige-a-colour: RoyalBlue;
+    --beige-a-clicked: DarkMagenta;
+    --beige-colour-black-tint: rgb(108, 54, 16);
 }
 
-:root[data-theme="original"]{
-    --colour-white: white;
-    --colour-lightgrey: silver;
-    --colour-darkgrey: slategrey;
-    --colour-black: black;
-    --header-colour: var(--colour-white);
-    --bg-colour1: #124;
-    --bg-colour1-tint: #018;
-    --bg-colour2: purple; 
-    --bg-colour2-tint: slateblue; 
-    --bg-colour-light: #ccd;
-    --bg-colour-lighter: #eef;
-    --accent-colour1: gold;
-    --accent-colour1-tint: yellow;
-    --accent-bg1: #ffe;
-    --a-colour: blue;
-    --a-clicked: purple;
-    --colour-black-tint: var(--bg-colour1-tint);
+:root[data-theme="original"] {
+    --colour-white: var(--original-colour-white);
+    --colour-lightgrey: var(--original-colour-lightgrey);
+    --colour-darkgrey: var(--original-colour-darkgrey);
+    --colour-black: var(--original-colour-black);
+    --header-colour: var(--original-header-colour);
+    --bg-colour1: var(--original-bg-colour1);
+    --bg-colour1-tint: var(--original-bg-colour1-tint);
+    --bg-colour2: var(--original-bg-colour2);
+    --bg-colour2-tint: var(--original-bg-colour2-tint);
+    --bg-colour-light: var(--original-bg-colour-light);
+    --bg-colour-lighter: var(--original-bg-colour-lighter);
+    --accent-colour1: var(--original-accent-colour1);
+    --accent-colour1-tint: var(--original-accent-colour1-tint);
+    --accent-bg1: var(--original-accent-bg1);
+    --a-colour: var(--original-a-colour);
+    --a-clicked: var(--original-a-clicked);
+    --colour-black-tint: var(--original-colour-black-tint);
 }
-:root[data-theme="green"]{ /* leave bg colour 2 and accent colour 1 as a name */
-    --colour-white: white;
-    --colour-lightgrey:silver;
-    --colour-darkgrey: SlateGray;
-    --colour-black: black;
-    --header-colour: var(--colour-white);
-    --bg-colour1: rgb(33, 166, 100);
-    --bg-colour1-tint: LimeGreen;
-    --bg-colour2: ForestGreen; 
-    --bg-colour2-tint: DarkGreen; 
-    --bg-colour-light: rgb(210, 233, 210);
-    --bg-colour-lighter: rgb(247, 255, 247);
-    --accent-colour1: DarkOrange; 
-    --accent-colour1-tint: Orange;
-    --accent-bg1: LavenderBlush;
-    --a-colour: RoyalBlue;
-    --a-clicked: DarkMagenta;
-    --colour-black-tint: var(--bg-colour2);
+
+:root[data-theme="green"] {
+    --colour-white: var(--green-colour-white);
+    --colour-lightgrey: var(--green-colour-lightgrey);
+    --colour-darkgrey: var(--green-colour-darkgrey);
+    --colour-black: var(--green-colour-black);
+    --header-colour: var(--green-header-colour);
+    --bg-colour1: var(--green-bg-colour1);
+    --bg-colour1-tint: var(--green-bg-colour1-tint);
+    --bg-colour2: var(--green-bg-colour2);
+    --bg-colour2-tint: var(--green-bg-colour2-tint);
+    --bg-colour-light: var(--green-bg-colour-light);
+    --bg-colour-lighter: var(--green-bg-colour-lighter);
+    --accent-colour1: var(--green-accent-colour1);
+    --accent-colour1-tint: var(--green-accent-colour1-tint);
+    --accent-bg1: var(--green-accent-bg1);
+    --a-colour: var(--green-a-colour);
+    --a-clicked: var(--green-a-clicked);
+    --colour-black-tint: var(--green-colour-black-tint);
 }
-:root[data-theme="autumn"]{ /* leave bg colour 2 and accent colour 1 as a name */
-    --colour-white: white;
-    --colour-lightgrey:silver;
-    --colour-darkgrey: grey;
-    --colour-black: black;
-    --header-colour: var(--colour-white);
-    --bg-colour1: darkorange;
-    --bg-colour1-tint: rgb(218, 94, 0);
-    --bg-colour2: chocolate; 
-    --bg-colour2-tint: brown; 
-    --bg-colour-light: Moccasin;
-    --bg-colour-lighter: rgb(255, 251, 245);
-    --accent-colour1: Turquoise; 
-    --accent-colour1-tint: cyan;
-    --accent-bg1: AliceBlue;
-    --a-colour: RoyalBlue;
-    --a-clicked: DarkMagenta;
-    --colour-black-tint: var(--bg-colour2-tint);
+
+:root[data-theme="autumn"] {
+    --colour-white: var(--autumn-colour-white);
+    --colour-lightgrey: var(--autumn-colour-lightgrey);
+    --colour-darkgrey: var(--autumn-colour-darkgrey);
+    --colour-black: var(--autumn-colour-black);
+    --header-colour: var(--autumn-header-colour);
+    --bg-colour1: var(--autumn-bg-colour1);
+    --bg-colour1-tint: var(--autumn-bg-colour1-tint);
+    --bg-colour2: var(--autumn-bg-colour2);
+    --bg-colour2-tint: var(--autumn-bg-colour2-tint);
+    --bg-colour-light: var(--autumn-bg-colour-light);
+    --bg-colour-lighter: var(--autumn-bg-colour-lighter);
+    --accent-colour1: var(--autumn-accent-colour1);
+    --accent-colour1-tint: var(--autumn-accent-colour1-tint);
+    --accent-bg1: var(--autumn-accent-bg1);
+    --a-colour: var(--autumn-a-colour);
+    --a-clicked: var(--autumn-a-clicked);
+    --colour-black-tint: var(--autumn-colour-black-tint);
 }
-:root[data-theme="beige"]{ /* leave bg colour 2 and accent colour 1 as a name */
-    --colour-white: white;
-    --colour-lightgrey:silver;
-    --colour-darkgrey: dimgrey;
-    --colour-black: black;
-    --header-colour: var(--colour-white);
-    --bg-colour1: darkgoldenrod;
-    --bg-colour1-tint: goldenrod;
-    --bg-colour2: saddlebrown; 
-    --bg-colour2-tint: sienna; 
-    --bg-colour-light: wheat;
-    --bg-colour-lighter: rgb(255, 255, 248);
-    --accent-colour1: mediumturquoise; 
-    --accent-colour1-tint: aqua;
-    --accent-bg1: paleturquoise;
-    --a-colour: RoyalBlue;
-    --a-clicked: DarkMagenta;
-    --colour-black-tint: rgb(108, 54, 16);
+
+:root[data-theme="beige"] {
+    --colour-white: var(--beige-colour-white);
+    --colour-lightgrey: var(--beige-colour-lightgrey);
+    --colour-darkgrey: var(--beige-colour-darkgrey);
+    --colour-black: var(--beige-colour-black);
+    --header-colour: var(--beige-header-colour);
+    --bg-colour1: var(--beige-bg-colour1);
+    --bg-colour1-tint: var(--beige-bg-colour1-tint);
+    --bg-colour2: var(--beige-bg-colour2);
+    --bg-colour2-tint: var(--beige-bg-colour2-tint);
+    --bg-colour-light: var(--beige-bg-colour-light);
+    --bg-colour-lighter: var(--beige-bg-colour-lighter);
+    --accent-colour1: var(--beige-accent-colour1);
+    --accent-colour1-tint: var(--beige-accent-colour1-tint);
+    --accent-bg1: var(--beige-accent-bg1);
+    --a-colour: var(--beige-a-colour);
+    --a-clicked: var(--beige-a-clicked);
+    --colour-black-tint: var(--beige-colour-black-tint);
 }
 
 

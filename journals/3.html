@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" href="/favicon.ico">
+    <meta charset="UTF-8">
+    <title>Maurice's BS</title>
+    <link rel="stylesheet" href="/template.css">
+    <script type="module" src="/utils.js"></script>
+</head>
+<body>
+<div id="sharedLayout"> </div>
+<template id="pageTemplate">
+    <h1><u>Customizable colour schemes on websites</u></h1>
+    <i>Page created 8th December, 2026.</i>
+    <p> 
+        It is well perceived that the abhorrent design languages of Millennial grey and corporate minimalism
+        has been plaguing every corner on the internet for the past half a decade or so. While whether a design is visually appealing
+        or not is very subjective and debatable, if you argue otherwise, I think you are very wrong.
+    </p>
+    <p>
+        My respsonse to that is to have customizable colour schemes on this website, more than just dark and light mode,
+        toggleable through the colour palette button on the top-right corner. 
+    </p>
+    <p>
+        Currently (yes currently, this is updated live thru some JS magic) there are <span id="num">0</span> colour schemes available and are listed as below:
+    </p>
+    <div id="colours" style="width:100%;"></div>
+</template>
+<script type="module">
+    import * as template from "/template.js";
+    var colourArr = ["colour-white", "colour-lightgrey", "colour-darkgrey", "colour-black",
+    "bg-colour1", "bg-colour1-tint", "bg-colour2", "bg-colour2-tint", "bg-colour-light", 
+    "bg-colour-lighter", "accent-colour1", "accent-colour1-tint", "accent-bg1"];
+    window.page_init = function(){
+        document.getElementById("num").textContent = template.THEMES.length;
+        template.THEMES.forEach(function(str){
+            let htmlStr = "<div style=\"display:flex; flex-direction:row; width:100%; margin-left:1em; margin-bottom:.5em;\"> <div style=\"width:20%\">" + str.charAt(0).toUpperCase()+str.slice(1) + "</div>";
+            for(let i=0; i<colourArr.length; i++){
+                htmlStr += "<img style=\"width:1em;height:1em;margin-right:2px;border:1px solid black;background-color:var(--" + str + "-" + colourArr[i] + ");\">";
+            }
+            htmlStr += "</div>";
+            document.getElementById("colours").insertAdjacentHTML("beforeend", htmlStr);
+        });
+        document.getElementById("colours").insertAdjacentHTML("beforeend", "<br>P.S. Controversial take: dark mode in general lowkey sucks");
+    }
+</script>
+<script type="module" src = "/template.js"> </script>
+</body>
+</html>
