@@ -22,7 +22,7 @@
             {"name": "wednesday.html", "displayName": "Is today Wednesday?"},
             {"name": "namecolour.html", "displayName": "Name a colour"},
             {"name": "numconv.html", "displayName": "Number conversion"},
-            {"name": "sudokusolver.html", "displayName": "Sudoku Solver"}
+            {"name": "sudoku.html", "displayName": "Sudoku"}
         ], "displayName": "Fidgets & Stuff"},
         
         {"name": "index.html", "displayName": "(Home page)"},

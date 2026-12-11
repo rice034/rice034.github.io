@@ -9,15 +9,19 @@
 <body>
 <div id="sharedLayout"> </div>
 <template id="pageTemplate">
-    <h1> <u>Sudoku Solver</u></h1> </div> Enter an incomplete & valid Sudoku puzzle and I'll try my best. <br>
+    <h1> <u>Sudoku</u></h1> </div> The world renowned puzzle game in the middle page of every newspaper. <br>
     Click any cell to have it selected, then enter the numeric value on your keyboard. Backspace, delete or 0 to empty the cell. 
     <br> <br>
     <div style="display:flex; gap:1em;">
     <div id="grid" style="border:5px double black; width:23em; aspect-ratio: 1 / 1; display:grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr);"> </div>
     <div style="display:flex; flex-direction:column; gap:4px;">
-    <button style="width:8em;" onclick='if(utils.confirm("Clear the board?")){reset();}'> Reset board</button>
-    <button style="width:8em;" onclick='solveBtn();'> Solve </button>
-    </div></div>
+    <button style="width:8em;" id="resetbtn" onclick='if(utils.confirm("Clear the board?")){reset();}'> Reset board</button>
+    <button style="width:8em;" onclick='if(utils.confirm("OK to confirm starting a new puzzle.")){newpuzzle();}'> New puzzle </button>
+    <button style="width:8em;" id="checkbtn" onclick='highlightMistakes();'> Check board </button>
+    <span id="status"> </span>
+    </div></div> <br>
+    Your goal is to fill every cell with a number from 1 to 9, without repetition on each row, 
+    column and 3x3 block has shown by the thick black borders.     
 </template>
 
 <script type="module">
@@ -25,6 +29,6 @@
     window.utils = utils;
 </script>
 <script type="module" src = "/template.js"> </script>
-<script type="module" src = "./sudokusolver.js"> </script>
+<script type="module" src = "./sudoku.js"> </script>
 </body>
 </html>
