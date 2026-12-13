@@ -30,6 +30,7 @@ window.page_init = function(){
 window.newpuzzle = function(){
     puzzle = getNewPuzzle();
     reset();
+    clickHandler(selectedRow, selectedCol);
 }
 
 function clickHandler(row, col){
@@ -41,19 +42,21 @@ function clickHandler(row, col){
     for(let i=0; i<=8; i++){
         for(let j=0; j<=8; j++){
             if(puzzle[i][j]==0){
-                if(i==row||j==col){
+                /*if(i==row||j==col){
                     document.getElementById("cell"+i+""+j).style.background = "var(--bg-colour-light)";
-                }else{
+                }else{*/
                     document.getElementById("cell"+i+""+j).style.background = "white";
-                }
-                document.getElementById("cell"+i+""+j).style.color = "black";
+                //}
             }else{
-                document.getElementById("cell"+i+""+j).style.color = "white";
+                document.getElementById("cell"+i+""+j).style.background = "repeating-linear-gradient(90deg, var(--bg-colour-light) 0px, white 3px)";;
             }
+            document.getElementById("cell"+i+""+j).style.color = "black";
         }
     }
     if(puzzle[row][col]==0){
-        document.getElementById("cell"+row+""+col).style.background = "repeating-linear-gradient(45deg, var(--bg-colour-light) 0px, white 3px)";
+        document.getElementById("cell"+row+""+col).style.background = "var(--accent-colour1)";
+    }else{
+        document.getElementById("cell"+row+""+col).style.background = "repeating-linear-gradient(90deg, var(--accent-colour1) 0px, white 3px)";
     }
 }
 
@@ -97,8 +100,8 @@ window.reset = function(){
                 document.getElementById("cell"+i+""+j).style.fontWeight = "400";
             }else{
                 document.getElementById("cell"+i+""+j).style.fontWeight = "700";
-                document.getElementById("cell"+i+""+j).style.background = "var(--bg-colour2)";
-                document.getElementById("cell"+i+""+j).style.color = "white";
+                document.getElementById("cell"+i+""+j).style.background = "repeating-linear-gradient(90deg, var(--bg-colour-light) 0px, white 3px)";
+                document.getElementById("cell"+i+""+j).style.color = "black";
             }
         }
     }
@@ -176,9 +179,24 @@ window.highlightMistakes = function(changeColour=true){ // 0: ok, 1: has empty c
 
 // PUZZLE GENERATION
 
-function getNewPuzzle(){
+function getNewPuzzle(max_empties=55, max_tries=256){
     var grid = genFullBoard();
+    for(var i=0; i<max_empties; i++){
+        for(var j=0; j<max_tries; j++){
+            let row = utils.randInt(0,8);
+            let col = utils.randInt(0,8);
+            if(grid[row][col]==0){continue;}
+            let orig = grid[row][col];
+            grid[row][col] = 0;
+            if(solsCount(grid)==2){
+                grid[row][col] = orig;
+            }else{break;}
+        }
+    }
     return grid;
+}
+function solsCount(grid){ //returns 0 if none, 1 if unique sol, 2 if 2 or more sols
+    return 1;
 }
 
 function cellOk(grid, row, col){
