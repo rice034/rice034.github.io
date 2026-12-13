@@ -174,8 +174,65 @@ window.highlightMistakes = function(changeColour=true){ // 0: ok, 1: has empty c
     return hasZeros+hasErrors*2;
 }
 
+// PUZZLE GENERATION
+
 function getNewPuzzle(){
-    return [[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],
+    var grid = genFullBoard();
+    return grid;
+}
+
+function cellOk(grid, row, col){
+    var val = grid[row][col];
+    for(let i=0; i<9; i++){
+        if(grid[row][i]==val && i!=col){return false;}
+        if(grid[i][col]==val && i!=row){return false;}
+        var checkRow = Math.floor(row/3)*3+Math.floor(i/3);
+        var checkCol = Math.floor(col/3)*3+i%3;
+        if(checkRow!=row&&checkCol!=col&&grid[checkRow][checkCol]==val){return false;}
+    }  
+    return true;
+}
+
+function genFullBoard(){
+    function f1(grid, tried){
+        // tried: in the format of [{cellnum, val}...]
+        for(let i=0; i<81; i++){
+            let row=Math.floor(i/9);
+            let col=i%9;
+            if(grid[row][col]!=0){continue;}
+            let notOkCells = []
+            for(let j=1; j<=9; j++){
+                grid[row][col] = j;
+                if(!cellOk(grid, row, col)){
+                    notOkCells.push(j);
+                }
+            }
+            grid[row][col] = 0;
+            tried.forEach(function(x){
+                if(x.cellnum==i&&!notOkCells.includes(x.val)){notOkCells.push(x.val);}
+            });
+            let candidates = [];
+            for(let j=1; j<=9; j++){if(!notOkCells.includes(j)){candidates.push(j);}}
+            if(candidates.length==0){
+                if(i<=0){console.log("generation error"); return grid;}
+                tried = tried.filter(function(x){return x.cellnum <= i-1});
+                tried.push({cellnum:i-1, val: grid[Math.floor((i-1)/9)][(i-1)%9]});
+                
+                grid[Math.floor((i-1)/9)][(i-1)%9] = 0;
+            }else{
+                grid[row][col] = candidates[utils.randInt(0, candidates.length-1)];
+            }
+            break;
+        }
+
+        if(grid[8][8]==0){
+            return f1(grid, tried);
+        }else{
+            return grid;
+        }
+    }
+    var grid = [[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],
     [0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0]];
+    [0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0]];
+    return f1(grid, []);
 }

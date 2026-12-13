@@ -10,18 +10,20 @@ var msgs = [
     "Dream on! Back to bed you go.", "Just remember, it could be worse.", "Trust me, you will be miserable with or without your 'dream' job.",
     "Take a hike, get some sunshine, drink water.", "Fuck you. No fortune for you.", "The solution to your troubles is a billion dollars.", 
     "Don't worry, be happy.", "Injury lawsuits? Call 1-800-5553LAW(529)!", "I'd think twice if I were you.", "Chicken butt",
-    "If you love your job, you still have to pay tax.", "Hell nah", "YEEEHAWWW!!", "Third time's the charm, maybe", "Comparison is the thief of joy.",
-    "Be grateful; nothing is granted.", "Confucius says a slur.", "The message is left blank as an exercise to the reader.", "Don't overwater your plants.",
-    "The county town of Kent, England is Maidstone.", "The creator of '.gif' files announced it is pronounced as 'gif' and not 'gif'.",
+    "If you love your job, you still have to pay tax.", "Hell nah", "YEEEHAWWW!!", "Third time's a charm", "Comparison is the thief of joy.",
+    "Be grateful; nothing is granted.", "Confucius says a slur.", "Confucius says this message is left blank as an exercise to the reader.", "Don't overwater your plants.",
+    "The county town of Kent, England is Maidstone.", "The creator of '.gif' file format has declared that it is pronounced as 'gif' and not 'gif'.",
     "Have a little faith in yourself for fuck's sake", "Just move on", "It's whatever", "Do not eat this paper", 
     "Money will never be a concern to you. A lack of money, however...", "Do not rely on a snack for personal advice", 
     "The answer is down the hallway to the left", "Check your pockets", "Ask your mum", "It is more joyous to give than to take.",
     "Confucius says: fuck you", "Confucius says: AAAAAAAAAAARGH", "Confucius says maybe give it a go",
-    "Garbage in, garbage out.", "Ignorance is bliss. Really.", "Don't cross the bridge until you come to it.",
+    "Ignorance is bliss. Really.", "Don't cross the bridge until you come to it.",
     "If your problems can be fixed by money, they are not problems.", "Still, could be worse.", "Good things come to those who wait.",
     "Who the hell actually likes eating these things??", "Don't fret for nothing is certain. Besides death and taxes.",
     "Before taking a shit, remember to check if there is toilet paper.", "Never gonna give you up, never gonna let you down.",
-    "Young man, there's no need to feel down.", "Before you leave, check if you have everything on you.", "Mind the gap."
+    "Young man, there's no need to feel down.", "Before you leave, check if you have everything on you.", "Mind the gap.",
+    "Insanity is doing the same thing over and over again and expecting different results.",
+    "Banjul, the capital city of the Gambia was called Bathurst up till 1973."
 ];
 
 var isFirstCookie = true;

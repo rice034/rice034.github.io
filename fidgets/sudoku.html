@@ -13,7 +13,7 @@
     Click any cell to have it selected, then enter the numeric value on your keyboard. Backspace, delete or 0 to empty the cell. 
     <br> <br>
     <div style="display:flex; gap:1em;">
-    <div id="grid" style="border:5px double black; width:23em; aspect-ratio: 1 / 1; display:grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr);"> </div>
+    <div id="grid" style="border:5px double black; width:23em; min-width:23em; aspect-ratio: 1 / 1; display:grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr);"> </div>
     <div style="display:flex; flex-direction:column; gap:4px;">
     <button style="width:8em;" id="resetbtn" onclick='if(utils.confirm("Clear the board?")){reset();}'> Reset board</button>
     <button style="width:8em;" onclick='if(utils.confirm("OK to confirm starting a new puzzle.")){newpuzzle();}'> New puzzle </button>
