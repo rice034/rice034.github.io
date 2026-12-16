@@ -10,16 +10,17 @@ var BLOCK_WIDTH = 3;
 var BLOCK_HEIGHT = 3;
 
 function setGridSize(){
-    var BW = Math.min(Math.max(1,document.getElementById("width").value),5);
-    var BH = Math.min(Math.max(1,document.getElementById("height").value),5);
-    document.getElementById("width").value = BW;
-    document.getElementById("height").value = BH;
-    BLOCK_WIDTH = BW;
-    BLOCK_HEIGHT = BH;
+    switch(document.getElementById("blocksize").value){
+        case "0": BLOCK_WIDTH = 2; BLOCK_HEIGHT = 2; break;
+        case "1": BLOCK_WIDTH = 3; BLOCK_HEIGHT = 2; break;
+        case "2": BLOCK_WIDTH = 3; BLOCK_HEIGHT = 3; break;
+        case "3": BLOCK_WIDTH = 4; BLOCK_HEIGHT = 3; break;
+        case "4": BLOCK_WIDTH = 4; BLOCK_HEIGHT = 4; break;
+    }
     var gridDiv = document.getElementById("grid");
-    gridDiv.style.width = "min(80vh, 80vw, "+ (45*BW*BH)+"px)";
-    gridDiv.style.gridTemplateColumns = "repeat(" + (BW*BH) +", 1fr)";
-    gridDiv.style.gridTemplateRows = "repeat(" + (BW*BH) +", 1fr)";
+    gridDiv.style.width = "min(80vh, 80vw, "+ (45*BLOCK_WIDTH*BLOCK_HEIGHT)+"px)";
+    gridDiv.style.gridTemplateColumns = "repeat(" + (BLOCK_WIDTH*BLOCK_HEIGHT) +", 1fr)";
+    gridDiv.style.gridTemplateRows = "repeat(" + (BLOCK_WIDTH*BLOCK_HEIGHT) +", 1fr)";
     gridDiv.innerHTML = "";
     for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
         for(let j=0; j<BLOCK_WIDTH*BLOCK_HEIGHT; j++){ 
