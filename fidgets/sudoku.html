@@ -13,7 +13,7 @@
     Click any cell to have it selected, then enter the numeric value on your keyboard. Backspace, delete or 0 to empty the cell. 
     <br> <br>
     <div style="display:flex; gap:1em;">
-    <div id="grid" style="border:5px double black; width:23em; min-width:23em; aspect-ratio: 1 / 1; display:grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr);"> </div>
+    <div id="grid" style="border:5px double black; aspect-ratio: 1 / 1; display:grid;"> </div>
     <div style="display:flex; flex-direction:column; gap:4px;">
     <button style="width:8em;" id="checkbtn" onclick='highlightMistakes();'> Check board </button>
     <button style="width:8em;" id="resetbtn" onclick='if(utils.confirm("Clear the board?")){reset();}'> Reset board</button>
@@ -26,8 +26,12 @@
         <option value="2">Easy</option>
         <option value="3" selected>Medium</option>
         <option value="4">Hard</option>
-    </select>      
-    <span id="status"> </span>
+    </select>
+    <div style="max-width:8em; width:8em;"> 
+        Block size (W*H): <br>        
+        <input type="number" id="width" min="1" max="5" value="3" style="width:3.5em;"></input>
+        <input type="number" id="height" min="1" max="5" value="3" style="width:3.5em;"></input></div>
+    <span id="status"> Generating puzzle... Might take a few seconds </span>
     </div></div> <br>
     Your goal is to fill every cell with a number from 1 to 9, without repetition on each row, 
     column and 3x3 block has shown by the thick black borders. <br>

@@ -6,46 +6,69 @@ var finished = false;
 var puzzle = [[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],
 [0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],
 [0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0]];
+var BLOCK_WIDTH = 3;
+var BLOCK_HEIGHT = 3;
 
-window.page_init = function(){
+function setGridSize(){
+    var BW = Math.min(Math.max(1,document.getElementById("width").value),5);
+    var BH = Math.min(Math.max(1,document.getElementById("height").value),5);
+    document.getElementById("width").value = BW;
+    document.getElementById("height").value = BH;
+    BLOCK_WIDTH = BW;
+    BLOCK_HEIGHT = BH;
     var gridDiv = document.getElementById("grid");
-    for(let i=0; i<9; i++){
-        for(let j=0; j<9; j++){
+    gridDiv.style.width = "min(80vh, 80vw, "+ (45*BW*BH)+"px)";
+    gridDiv.style.gridTemplateColumns = "repeat(" + (BW*BH) +", 1fr)";
+    gridDiv.style.gridTemplateRows = "repeat(" + (BW*BH) +", 1fr)";
+    gridDiv.innerHTML = "";
+    for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
+        for(let j=0; j<BLOCK_WIDTH*BLOCK_HEIGHT; j++){ 
             let newDiv = document.createElement("div");
-            newDiv.id = "cell"+i+""+j;
-            newDiv.style = "font-weight:400; border:1px solid dimgray; display:flex; justify-content:center; align-items:center; font-size:2em; background-color:white;";
-            if(j==2||j==5){newDiv.style.borderRight = "3px solid black";}
-            if(i==2||i==5){newDiv.style.borderBottom = "3px solid black";}
+            newDiv.id = "cell"+i+"_"+j;
+            newDiv.style = "minWidth:0; minHeight:0; font-weight:400; border:1px solid dimgray; display:flex; justify-content:center; align-items:center; font-size:clamp(8px, 2cqw, 2em); background-color:white;";
+            if(j%BLOCK_WIDTH==0&&j!=0){newDiv.style.borderLeft = "3px solid black";}
+            if(i%BLOCK_HEIGHT==0&&i!=0){newDiv.style.borderTop = "3px solid black";}
             newDiv.textContent = "";
             newDiv.addEventListener("click", function(){clickHandler(i,j);});
             gridDiv.appendChild(newDiv);
         }
     }
-    window.addEventListener("keydown", function(event){if(!finished){keyHandler(event);}});
+}
+
+window.page_init = function(){
+    window.addEventListener("keydown", function(event){
+        var istyping = event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target.isContentEditable;
+        if(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || istyping){return;}
+        if(!finished){keyHandler(event);}
+    });
     newpuzzle();
 }
 
 window.newpuzzle = function(){
+    setGridSize();
+    if(BLOCK_WIDTH*BLOCK_HEIGHT>9){
+        if(!utils.confirm("Generating a puzzle with this size might take a while. Proceed?")){return;}
+    }
     document.getElementById("status").style.color = 'black';
     document.getElementById("status").textContent="Generating puzzle... Might take a few seconds";
     window.requestAnimationFrame(function(){
         window.requestAnimationFrame(function(){
-            let diff = 58;
+            let diff = (BLOCK_WIDTH*BLOCK_HEIGHT)**2;
             switch(document.getElementById("diff").value){
                 case "0": diff = 1; break;
-                case "1": diff = 17; break;
-                case "2": diff = 34; break;
-                case "3": diff = 52; break;
-                case "4": diff = 60; break;
+                case "1": diff*=.2; break;
+                case "2": diff*=.4; break;
+                case "3": diff*=.65; break;
+                case "4": diff*=.74; break;
             }
-            console.log(diff);
+            diff = Math.floor(diff);
             puzzle = getNewPuzzle(diff, 256);
             reset();
             clickHandler(selectedRow, selectedCol);
             var tmpTxt = "";
-            for(let i=0; i<9; i++){
-                for(let j=0; j<9; j++){
-                    tmpTxt = tmpTxt + puzzle[i][j];
+            for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
+                for(let j=0; j<BLOCK_WIDTH*BLOCK_HEIGHT; j++){
+                    tmpTxt = tmpTxt + String(puzzle[i][j]).padStart(1+Math.floor(Math.log10(BLOCK_WIDTH*BLOCK_HEIGHT)),'0') + " ";
                 }
                 tmpTxt += "<br>";
             }
@@ -59,50 +82,53 @@ window.newpuzzle = function(){
 function clickHandler(row, col){
     if(finished){return;}
     document.getElementById("status").textContent = "";
-    col = Math.max(Math.min(8,col),0);
-    row = Math.max(Math.min(8,row),0);
+    col = Math.max(Math.min(BLOCK_WIDTH*BLOCK_HEIGHT-1,col),0);
+    row = Math.max(Math.min(BLOCK_WIDTH*BLOCK_HEIGHT-1,row),0);
     selectedCol = col; selectedRow = row;
-    for(let i=0; i<=8; i++){
-        for(let j=0; j<=8; j++){
+    for(let i=0; i<=BLOCK_WIDTH*BLOCK_HEIGHT-1; i++){
+        for(let j=0; j<=BLOCK_WIDTH*BLOCK_HEIGHT-1; j++){
             if(puzzle[i][j]==0){
                 /*if(i==row||j==col){
-                    document.getElementById("cell"+i+""+j).style.background = "var(--bg-colour-light)";
+                    document.getElementById("cell"+i+"_"+j).style.background = "var(--bg-colour-light)";
                 }else{*/
-                    document.getElementById("cell"+i+""+j).style.background = "white";
+                    document.getElementById("cell"+i+"_"+j).style.background = "white";
                 //}
             }else{
-                document.getElementById("cell"+i+""+j).style.background = "repeating-linear-gradient(90deg, var(--bg-colour-light) 0px, white 3px)";;
+                document.getElementById("cell"+i+"_"+j).style.background = "repeating-linear-gradient(90deg, var(--bg-colour-light) 0px, white 3px)";;
             }
-            document.getElementById("cell"+i+""+j).style.color = "black";
+            document.getElementById("cell"+i+"_"+j).style.color = "black";
         }
     }
     if(puzzle[row][col]==0){
-        document.getElementById("cell"+row+""+col).style.background = "var(--accent-colour1)";
+        document.getElementById("cell"+row+"_"+col).style.background = "var(--accent-colour1)";
     }else{
-        document.getElementById("cell"+row+""+col).style.background = "repeating-linear-gradient(90deg, var(--accent-colour1) 0px, white 3px)";
+        document.getElementById("cell"+row+"_"+col).style.background = "repeating-linear-gradient(90deg, var(--accent-colour1) 0px, white 3px)";
     }
 }
 
 function getCellVal(row, col){
-    if(isNaN(document.getElementById("cell"+row+""+col).textContent)||document.getElementById("cell"+row+""+col).textContent==0){return 0;}
-    return document.getElementById("cell"+row+""+col).textContent;
+    if(isNaN(document.getElementById("cell"+row+"_"+col).textContent)||document.getElementById("cell"+row+"_"+col).textContent==0){return 0;}
+    return document.getElementById("cell"+row+"_"+col).textContent;
 }
 function setCellVal(row, col, val){
     if(isNaN(val)||val==0){val="";}
-    document.getElementById("cell"+row+""+col).textContent = val;
+    document.getElementById("cell"+row+"_"+col).textContent = val;
 }
 
 function keyHandler(event){
     if(selectedCol<0||selectedRow<0){return;}
     switch(event.key){
-        case "Backspace": case "Delete": case "0":
+        case "Backspace": case "Delete":
             if(puzzle[selectedRow][selectedCol]!=0){return;}
             setCellVal(selectedRow, selectedCol, 0);
             clickHandler(selectedRow, selectedCol);
             break;
-        case "1": case "2": case "3": case "4": case "5": case "6": case "7": case "8": case "9":
+        case "1": case "2": case "3": case "4": case "5": case "6": case "7": case "8": case "9": case "0":
             if(puzzle[selectedRow][selectedCol]!=0){return;}    
-            setCellVal(selectedRow, selectedCol, event.key);
+            setCellVal(selectedRow, selectedCol, parseInt(event.key)+getCellVal(selectedRow, selectedCol)*10);
+            if(getCellVal(selectedRow, selectedCol)>BLOCK_WIDTH*BLOCK_HEIGHT){
+                setCellVal(selectedRow, selectedCol, parseInt(event.key)>BLOCK_WIDTH*BLOCK_HEIGHT?0:event.key);
+            }
             clickHandler(selectedRow, selectedCol);
             finish();
             break;
@@ -117,15 +143,15 @@ window.reset = function(){
     finished = false;
     document.getElementById("resetbtn").disabled = false;
     document.getElementById("checkbtn").disabled = false;
-    for(let i=0; i<9; i++){
-        for(let j=0; j<9; j++){
+    for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
+        for(let j=0; j<BLOCK_WIDTH*BLOCK_HEIGHT; j++){
             setCellVal(i, j, puzzle[i][j]);
             if(puzzle[i][j]==0){
-                document.getElementById("cell"+i+""+j).style.fontWeight = "400";
+                document.getElementById("cell"+i+"_"+j).style.fontWeight = "400";
             }else{
-                document.getElementById("cell"+i+""+j).style.fontWeight = "700";
-                document.getElementById("cell"+i+""+j).style.background = "repeating-linear-gradient(90deg, var(--bg-colour-light) 0px, white 3px)";
-                document.getElementById("cell"+i+""+j).style.color = "black";
+                document.getElementById("cell"+i+"_"+j).style.fontWeight = "700";
+                document.getElementById("cell"+i+"_"+j).style.background = "repeating-linear-gradient(90deg, var(--bg-colour-light) 0px, white 3px)";
+                document.getElementById("cell"+i+"_"+j).style.color = "black";
             }
         }
     }
@@ -136,11 +162,11 @@ function finish(){
     switch(highlightMistakes(false)){
         case 0:
             finished=true;
-            for(let i=0; i<9; i++){
-                for(let j=0; j<9; j++){
+            for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
+                for(let j=0; j<BLOCK_WIDTH*BLOCK_HEIGHT; j++){
                     if(puzzle[i][j]==0){
-                        document.getElementById("cell"+i+""+j).style.background = "white";
-                        document.getElementById("cell"+i+""+j).style.color = "black";
+                        document.getElementById("cell"+i+"_"+j).style.background = "white";
+                        document.getElementById("cell"+i+"_"+j).style.color = "black";
                         document.getElementById("status").textContent = "Game completed!! Hit [New puzzle] for another game."; 
                         document.getElementById("status").style.color = "darkgreen";
                     }
@@ -169,19 +195,21 @@ window.highlightMistakes = function(changeColour=true){ // 0: ok, 1: has empty c
         if(cellVal==0){return;}
         hasErrors = true;
         if(!changeColour){return;}
-        for(let i=0; i<9; i++){
-            if(getCellVal(i, col)==cellVal){document.getElementById("cell"+i+""+col).style.color = "red";}
-            if(getCellVal(row, i)==cellVal){document.getElementById("cell"+row+""+i).style.color = "red";}
-            if(getCellVal(Math.floor(row/3)*3+Math.floor(i/3), Math.floor(col/3)*3+i%3)==cellVal){
-                document.getElementById("cell"+(Math.floor(row/3)*3+Math.floor(i/3))+""+(Math.floor(col/3)*3+i%3)).style.color = "red";
+        for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
+            if(getCellVal(i, col)==cellVal){document.getElementById("cell"+i+"_"+col).style.color = "red";}
+            if(getCellVal(row, i)==cellVal){document.getElementById("cell"+row+"_"+i).style.color = "red";}
+            var tmpRow = Math.floor(row/BLOCK_HEIGHT)*BLOCK_HEIGHT+Math.floor(i/BLOCK_WIDTH);
+            var tmpCol = Math.floor(col/BLOCK_WIDTH)*BLOCK_WIDTH+i%BLOCK_WIDTH;
+            if(getCellVal(tmpRow, tmpCol)==cellVal){
+                document.getElementById("cell"+tmpRow+"_"+tmpCol).style.color = "red";
             }
         }
     }
-    for(let i=0; i<9; i++){
+    for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
         let rowVals = [];
         let colVals = [];
         let blockVals = [];
-        for(let j=0; j<9; j++){
+        for(let j=0; j<BLOCK_WIDTH*BLOCK_HEIGHT; j++){
             if(getCellVal(i,j)==0){hasZeros = true;}
             if(rowVals.includes(getCellVal(i,j))){
                 highlight(i, j);
@@ -189,9 +217,13 @@ window.highlightMistakes = function(changeColour=true){ // 0: ok, 1: has empty c
             if(colVals.includes(getCellVal(j,i))){
                 highlight(j,i);
             }else{colVals.push(getCellVal(j,i));}
-            if(blockVals.includes(getCellVal(Math.floor(i/3)*3+Math.floor(j/3),(i%3)*3+(j%3)))){
-                highlight(Math.floor(i/3)*3+Math.floor(j/3),(i%3)*3+(j%3));
-            }else{blockVals.push(getCellVal(Math.floor(i/3)*3+Math.floor(j/3),(i%3)*3+(j%3)));}
+            let checkRow = Math.floor(i/BLOCK_HEIGHT)*BLOCK_HEIGHT+Math.floor(j/BLOCK_WIDTH);
+            let checkCol = (i%BLOCK_HEIGHT)*BLOCK_WIDTH+(j%BLOCK_WIDTH);
+            if(blockVals.includes(getCellVal(checkRow, checkCol))){
+                highlight(checkRow, checkCol);
+            }else{
+                blockVals.push(getCellVal(checkRow, checkCol));
+            }
         }
     }
     document.getElementById("status").style.color = "red";
@@ -212,8 +244,8 @@ function getNewPuzzle(max_empties=58, max_tries=256){
     var grid = genFullBoard();
     for(var i=0; i<max_empties; i++){
         for(var j=0; j<max_tries; j++){
-            let row = utils.randInt(0,8);
-            let col = utils.randInt(0,8);
+            let row = utils.randInt(0,BLOCK_WIDTH*BLOCK_HEIGHT-1);
+            let col = utils.randInt(0,BLOCK_WIDTH*BLOCK_HEIGHT-1);
             if(grid[row][col]==0){continue;}
             let orig = grid[row][col];
             grid[row][col] = 0;
@@ -228,16 +260,16 @@ function getNewPuzzle(max_empties=58, max_tries=256){
 function checkGrid(grid){ //0: completed, 1: has empties, 2: invalid entries, 3: has empties and invalid entries
     var hasZeros = false;
     var hasErrors = false;
-    loop1: for(let i=0; i<9; i++){
-        for(let j=0; j<9; j++){
+    loop1: for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
+        for(let j=0; j<BLOCK_WIDTH*BLOCK_HEIGHT; j++){
             if(grid[i][j]==0){hasZeros=true; break loop1;}
         }
     }
-    loop2: for(let i=0; i<9; i++){
+    loop2: for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
         let rowVals = [];
         let colVals = [];
         let blockVals = [];
-        for(let j=0; j<9; j++){
+        for(let j=0; j<BLOCK_WIDTH*BLOCK_HEIGHT; j++){
             if(rowVals.includes(grid[i][j])){
                 hasErrors = true;
                 break loop2;
@@ -250,8 +282,8 @@ function checkGrid(grid){ //0: completed, 1: has empties, 2: invalid entries, 3:
             }else{
                 if(grid[j][i]!=0){colVals.push(grid[j][i]);}
             }
-            var checkRow = Math.floor(i/3)*3 + Math.floor(j/3);
-            var checkCol = (i%3)*3 + j%3;
+            var checkRow = Math.floor(i/BLOCK_HEIGHT)*BLOCK_HEIGHT + Math.floor(j/BLOCK_WIDTH);
+            var checkCol = (i%BLOCK_HEIGHT)*BLOCK_WIDTH + j%BLOCK_WIDTH;
             if(blockVals.includes(grid[checkRow][checkCol])){
                 hasErrors = true;
                 break loop2;
@@ -265,21 +297,21 @@ function checkGrid(grid){ //0: completed, 1: has empties, 2: invalid entries, 3:
 
 function leastMRVPos(grid){ //returns {row, col}
     function getMRV(grid, row, col){
-        if(grid[row][col]!=0){return 100000000;}
+        if(grid[row][col]!=0){return BLOCK_WIDTH*BLOCK_HEIGHT+1;}
         var arr = [0];
-        for(let i=0; i<9; i++){
+        for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
             if(!arr.includes(grid[i][col])){arr.push(grid[i][col]);}
             if(!arr.includes(grid[row][i])){arr.push(grid[row][i]);}
-            let tmpRow = Math.floor(row/3)*3 + Math.floor(i/3);
-            let tmpCol = Math.floor(col/3)*3 + i%3;
+            let tmpRow = Math.floor(row/BLOCK_HEIGHT)*BLOCK_HEIGHT + Math.floor(i/BLOCK_WIDTH);
+            let tmpCol = Math.floor(col/BLOCK_WIDTH)*BLOCK_WIDTH + i%BLOCK_WIDTH;
             if(!arr.includes(grid[tmpRow][tmpCol])){arr.push(grid[tmpRow][tmpCol]);}
         }
-        return 10-arr.length;
+        return BLOCK_WIDTH*BLOCK_HEIGHT+1-arr.length;
     }
     var result = undefined;
-    var lowestMRV = 100000000;
-    for(var i=0; i<9; i++){
-        for(var j=0; j<9; j++){
+    var lowestMRV = BLOCK_WIDTH*BLOCK_HEIGHT+1;
+    for(var i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
+        for(var j=0; j<BLOCK_WIDTH*BLOCK_HEIGHT; j++){
             var mrv = getMRV(grid, i, j);
             if(lowestMRV>mrv){
                 result = {row: i, col: j};
@@ -300,7 +332,7 @@ function solNum(puzzle){ // 0 if none, 1 if unique sol, 2 else
         case 1: // has some empties AND is valid
             var pos = leastMRVPos(grid);
             if(pos==undefined){return 1;} //done, shouldn't reach here but just in case
-                for(let i=1; i<=9; i++){
+                for(let i=1; i<=BLOCK_WIDTH*BLOCK_HEIGHT; i++){
                     grid[pos.row][pos.col] = i;
                     if(cellOk(grid, pos.row, pos.col)){
                         solCount += solNum(grid);
@@ -313,8 +345,8 @@ function solNum(puzzle){ // 0 if none, 1 if unique sol, 2 else
 }
 
 function firstZeroPos(grid){ // returns {row, col}
-    for(var i=0; i<9; i++){
-        for(var j=0; j<9; j++){
+    for(var i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
+        for(var j=0; j<BLOCK_WIDTH*BLOCK_HEIGHT; j++){
             if(grid[i][j]==0){return {row: i, col: j};}
         }
     }
@@ -325,15 +357,15 @@ function fillUniques(puzzle){
     function uniqueRemainingVal(grid, row, col){ // returns if grid[row][col] is unfilled and has only one possible value to be filled, zero otherwise
         if(grid[row][col]!=0){return 0;}
         var arr = [0];
-        for(let i=0; i<9; i++){
+        for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
             if(!arr.includes(grid[i][col])){arr.push(grid[i][col]);}
             if(!arr.includes(grid[row][i])){arr.push(grid[row][i]);}
-            let tmpRow = Math.floor(row/3)*3 + Math.floor(i/3);
-            let tmpCol = Math.floor(col/3)*3 + i%3;
+            let tmpRow = Math.floor(row/BLOCK_HEIGHT)*BLOCK_HEIGHT + Math.floor(i/BLOCK_WIDTH);
+            let tmpCol = Math.floor(col/BLOCK_WIDTH)*BLOCK_WIDTH + i%BLOCK_WIDTH;
             if(!arr.includes(grid[tmpRow][tmpCol])){arr.push(grid[tmpRow][tmpCol]);}
         }
-        if(arr.length==9){
-            for(let i=1; i<=9; i++){
+        if(arr.length==BLOCK_WIDTH*BLOCK_HEIGHT){
+            for(let i=1; i<=BLOCK_WIDTH*BLOCK_HEIGHT; i++){
                 if(!arr.includes(i)){return i;}
             }
         }
@@ -344,8 +376,8 @@ function fillUniques(puzzle){
     var hasCandidateVal = true;
     while(hasCandidateVal){
         hasCandidateVal = false;
-        for(let i=0; i<9; i++){
-            for(let j=0; j<9; j++){
+        for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
+            for(let j=0; j<BLOCK_WIDTH*BLOCK_HEIGHT; j++){
                 let candidateVal = uniqueRemainingVal(grid, i, j);
                 if(candidateVal!=0){
                     grid[i][j] = candidateVal;
@@ -358,8 +390,8 @@ function fillUniques(puzzle){
 }
 
 function gridFull(grid){
-    for(let i=0; i<9; i++){
-        for(let j=0; j<9; j++){
+    for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
+        for(let j=0; j<BLOCK_WIDTH*BLOCK_HEIGHT; j++){
             if(grid[i][j]==0){return false;}
         }
     }
@@ -368,11 +400,11 @@ function gridFull(grid){
 
 function cellOk(grid, row, col){
     var val = grid[row][col];
-    for(let i=0; i<9; i++){
+    for(let i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT; i++){
         if(grid[row][i]==val && i!=col){return false;}
         if(grid[i][col]==val && i!=row){return false;}
-        var checkRow = Math.floor(row/3)*3+Math.floor(i/3);
-        var checkCol = Math.floor(col/3)*3+i%3;
+        var checkRow = Math.floor(row/BLOCK_HEIGHT)*BLOCK_HEIGHT+Math.floor(i/BLOCK_WIDTH);
+        var checkCol = Math.floor(col/BLOCK_WIDTH)*BLOCK_WIDTH+i%BLOCK_WIDTH;
         if((checkRow!=row||checkCol!=col)&&grid[checkRow][checkCol]==val){return false;}
     }  
     return true;
@@ -381,12 +413,12 @@ function cellOk(grid, row, col){
 function genFullBoard(){
     function f1(grid, tried){
         // tried: in the format of [{cellnum, val}...]
-        for(let i=0; i<81; i++){
-            let row=Math.floor(i/9);
-            let col=i%9;
+        for(let i=0; i<(BLOCK_WIDTH*BLOCK_HEIGHT)**2; i++){
+            let row=Math.floor(i/(BLOCK_WIDTH*BLOCK_HEIGHT));
+            let col=i%(BLOCK_WIDTH*BLOCK_HEIGHT);
             if(grid[row][col]!=0){continue;}
             let notOkCells = []
-            for(let j=1; j<=9; j++){
+            for(let j=1; j<=(BLOCK_WIDTH*BLOCK_HEIGHT); j++){
                 grid[row][col] = j;
                 if(!cellOk(grid, row, col)){
                     notOkCells.push(j);
@@ -397,27 +429,29 @@ function genFullBoard(){
                 if(x.cellnum==i&&!notOkCells.includes(x.val)){notOkCells.push(x.val);}
             });
             let candidates = [];
-            for(let j=1; j<=9; j++){if(!notOkCells.includes(j)){candidates.push(j);}}
+            for(let j=1; j<=BLOCK_WIDTH*BLOCK_HEIGHT; j++){if(!notOkCells.includes(j)){candidates.push(j);}}
             if(candidates.length==0){
                 if(i<=0){console.log("generation error"); return grid;}
                 tried = tried.filter(function(x){return x.cellnum <= i-1});
-                tried.push({cellnum:i-1, val: grid[Math.floor((i-1)/9)][(i-1)%9]});
+                tried.push({cellnum:i-1, val: grid[Math.floor((i-1)/(BLOCK_WIDTH*BLOCK_HEIGHT))][(i-1)%(BLOCK_WIDTH*BLOCK_HEIGHT)]});
                 
-                grid[Math.floor((i-1)/9)][(i-1)%9] = 0;
+                grid[Math.floor((i-1)/(BLOCK_WIDTH*BLOCK_HEIGHT))][(i-1)%(BLOCK_WIDTH*BLOCK_HEIGHT)] = 0;
             }else{
                 grid[row][col] = candidates[utils.randInt(0, candidates.length-1)];
             }
             break;
         }
 
-        if(grid[8][8]==0){
+        if(grid[BLOCK_WIDTH*BLOCK_HEIGHT-1][BLOCK_WIDTH*BLOCK_HEIGHT-1]==0){
             return f1(grid, tried);
         }else{
             return grid;
         }
     }
-    var grid = [[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0]];
+
+    var grid = [];
+    var tmpArr = [];
+    for(var i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT;i++){tmpArr.push(0);}
+    for(var i=0; i<BLOCK_WIDTH*BLOCK_HEIGHT;i++){grid.push(structuredClone(tmpArr));}
     return f1(grid, []);
 }
