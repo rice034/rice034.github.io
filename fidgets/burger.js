@@ -151,7 +151,7 @@ window.canvasHandler = function(type,x,y){
         return;
     }
     if(type=="release"&&tool=="grab"){
-        bi.style.cursor = "grab";
+        bi.style.cursor = "var(--cursor-grab)";
         for(var i=itms.length-1; i>=0; i--){
             if(itms[i].getTag("grabbing")==true){
                 itms[i].setTag("grabbing", false);
@@ -165,7 +165,7 @@ window.canvasHandler = function(type,x,y){
     if(type=="click_left"){
         switch(tool){
             case "grab":
-                bi.style.cursor = "grabbing";
+                bi.style.cursor = "var(--cursor-grabbing)";
                 for(var i=itms.length-1; i>=0; i--){
                     if(itms[i].selected(x, y)){
                         itms[i].setTag("grabX", x-itms[i].getRealPos().x);
@@ -209,12 +209,11 @@ function setTool(str){
     console.log(str);
     tool = str;
     switch(str){
-        case "grab":
-            bi.style.cursor = str; return;
-        case "push": bi.style.cursor = "url('/imgs/pushToStack-cursor.png'), default"; return;
-        case "knife": bi.style.cursor = "url('/imgs/gallery/burgersim/knife.png'), default"; return;
+        case "grab": bi.style.cursor = "var(--cursor-grab)"; return;
+        case "push": bi.style.cursor = "url('/imgs/pushToStack-cursor.png'), var(--cursor-default)"; return;
+        case "knife": bi.style.cursor = "url('/imgs/gallery/burgersim/knife.png'), var(--cursor-default)"; return;
     }
-    bi.style.cursor = "url('/imgs/"+str+"-cursor.png'), default";
+    bi.style.cursor = "url('/imgs/"+str+"-cursor.png'), var(--cursor-default)";
 }
 
 var loaded = false;

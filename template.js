@@ -62,7 +62,7 @@ function template_init(){
         if(location.length>2){cityStr += ", " + utils.stateAbbr(location[1]);}
         document.getElementById("template_city").innerHTML = "<i>"+cityStr+"</i>";
         var weather = str.split(";")[1];
-        var temp = parseInt(weather.split("|")[1].substring(0, weather.split("|")[1].length-2));
+        var temp = parseInt(weather.split("|")[1].substring(0, weather.split("|")[1].length-2).replaceAll("+",""));
         document.getElementById("template_weather").innerHTML = "&nbsp;"+temp + weather.split("|")[1].substring(weather.split("|")[1].length-2);
         document.getElementById("template_weatherpic").src = getWeatherImg(weather.split("|")[0]);
     });
@@ -215,7 +215,7 @@ window.goBack = goBack;
 
 function addPoster(parent, imgsrc, width="fit-content", onclick=""){
     var str = "<div class=\"poster\" style=\"place-items:center; display:grid; width:"+ width 
-    +"; padding:4px; background-color:var(--accent-bg1); border:1px solid var(--colour-darkgrey);\"> <p onclick=\"this.parentElement.remove();\" style=\"cursor:pointer; text-align:right; width:100%; font-size:.75em;\">[X]</p>" +
+    +"; padding:4px; background-color:var(--accent-bg1); border:1px solid var(--colour-darkgrey);\"> <p onclick=\"this.parentElement.remove();\" style=\"cursor:var(--cursor-pointer); text-align:right; width:100%; font-size:.75em;\">[X]</p>" +
     "<div style=\"height:4px;\"></div>"+
     "<img src=" + imgsrc + " style=\"width:100%\" onclick=\"" + onclick+ "\"></div>";
     parent.insertAdjacentHTML("beforeend", str);
@@ -247,7 +247,7 @@ window.template_colonise = template_colonise;
 
 function template_mitosis(){
     var pageContent = document.getElementById("template_links_left");
-    pageContent.insertAdjacentHTML('beforeend', '<div class = "toplink right"> <span onclick="template_mitosis();" title="Mitosis button" style="cursor:pointer;"> Mitosis </span> </div>');
+    pageContent.insertAdjacentHTML('beforeend', '<div class = "toplink right"> <span onclick="template_mitosis();" title="Mitosis button" style="cursor:var(--cursor-pointer);"> Mitosis </span> </div>');
 }
 window.template_mitosis = template_mitosis;
 

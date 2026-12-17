@@ -3,6 +3,12 @@
     --header-font: "Trebuchet MS", "Georgia", serif;
     --text-font: "Cambria", "Times New Roman", serif;
     --min-width: 48em;
+    --cursor-default: url('/imgs/cursor-default.png'), default;
+    --cursor-pointer: url('/imgs/cursor-pointer.png'), pointer;
+    --cursor-not-allowed: url('/imgs/cursor-not-allowed.png'), not-allowed;
+    --cursor-grab: url('/imgs/cursor-grab.png'), grab;
+    --cursor-grabbing: url('/imgs/cursor-grabbing.png'), grabbing;
+    --cursor-text: url('/imgs/cursor-text.png'), text;
     /* leave bg colour 2 and accent colour 1 as a name */
 
     /* ORIGINAL THEME */
@@ -162,9 +168,28 @@
     --colour-black-tint: var(--beige-colour-black-tint);
 }
 
+a, button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"], select, summary{
+    cursor: var(--cursor-pointer);
+}
+
+input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]), textarea, [contenteditable="true"]{
+    cursor: var(--cursor-text);
+}
 
 
+:disabled, [aria-disabled="true"]{
+    cursor: var(--cursor-not-allowed);
+}
+
+[draggable="true"]{
+    cursor: var(--cursor-grab);
+}
+
+
+
+*{cursor: inherit}
 html{
+    cursor: var(--cursor-default);
     box-sizing: border-box;
     image-rendering: pixelated;
     -webkit-font-smoothing: none;
@@ -188,12 +213,12 @@ button{
     font-family: var(--header-font);
 }
 button:hover{
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     background-color: var(--bg-colour1-tint);
 }
 button:disabled{
     background-color: var(--colour-darkgrey);
-    cursor: not-allowed;
+    cursor: var(--cursor-not-allowed);
 }
 
 body{
@@ -321,7 +346,7 @@ a.itembox{
     text-decoration: none;
 }
 a.itembox:hover{
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
 }
 a.itembox:hover h3{
     color: var(--colour-black-tint);
@@ -371,7 +396,7 @@ a.itembox img{
     margin-right: .25em;
 }
 .pageLayout .sidebar.left span:hover{
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
     text-decoration: underline;
 }
 
