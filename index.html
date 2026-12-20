@@ -10,13 +10,27 @@
 <body>
 <div id="sharedLayout"> </div>
 <template id="pageTemplate">
-    <h2>this website is a wip!<br>check /about.html for more info, or use the site nav on the left to see other pages.</h2>
+    <h2>this website (especially the home page) is a wip!<br>check /about.html for more info, or use the site nav on the left to see other pages.</h2>
     <br>
     <a href="/"><img src="/imgs/badges/bs.gif"></a>
     <a href="https://github.com/rice034" target="/blank"><img src="/imgs/badges/github.png"></a>
     <a href="/fidgets/blackjack.html"><img src="/imgs/badges/blackjack.gif"></a>
     <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="/blank"><img src="imgs/CC_BY-NC-SA_icon_88x31.png"></a>
+    <div style="width:50%; border: 1px solid black; padding:.5em;">
+        <h2>Guestbook</h2>
+        <form id="guestbook_form">
+        <label> Name (or alias)<br> <input id="guestbook_name" name="name" required style="width:100%; min-width:100%;" /></label>
+        <br> <div style="height:.5em;"></div>
+        <label> Message<br> <textarea id="guestbook_text" name="message" required style="width:100%; min-width:100%; resize: vertical;"></textarea></label>      
+        <br>
+        <button type="button" onclick="guestbook_send();"> Post! </button>
+    </form>
+    <span id="guestbook_status"></span>         
+    <br> <div style="height:.5em;"></div>
+    <div id="msgs" style="width:100%; border:1px solid black; height:16em; overflow-y:scroll; padding: 0 .5em;"></div>
+    </div>
 </template>
 <script type="module" src = "/template.js"> </script>
+<script type="module" src = "./index.js"> </script>
 </body>
 </html>

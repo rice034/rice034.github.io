@@ -1,0 +1,102 @@
+import * as utils from "/utils.js";
+import { minContentHeight } from "/template.js";
+var root = getComputedStyle(document.documentElement);
+
+window.page_init = function(){
+    //tick();
+    //setInterval(tick, 1000); //updates per 1000ms i.e. 1s
+    guestbook_refresh();
+}
+
+window.page_resize = function(){
+    
+}
+
+
+/* GUESTBOOK */
+
+var GUESTBOOK_SHEET = "https://docs.google.com/spreadsheets/d/18VC0X7G2_rFiaWQgWLoE-3zH5gp0MBqXD7hnCRGU-Eg/gviz/tq?tqx=out:csv&gid=0";
+var GUESTBOOK_ENDPOINT = "https://script.google.com/macros/s/AKfycbyGBZtBHUqeXWdZ2hpCJovOf3xNLz8b9AB-4KXjUElWwJQjvH22mu9ixgJplxwBcpyzxw/exec";
+var GUESTBOOK_LOAD_LIMIT = 50;
+
+window.guestbook_refresh = function(){
+    document.getElementById("msgs").replaceChildren();
+    var loadingmsg = document.createElement("h3");
+    loadingmsg.textContent = "Loading guestbook...";
+    document.getElementById("msgs").appendChild(loadingmsg);
+    function addMsg(name, datetime_isoString, msg){
+        var box = document.createElement("div");
+        var nameTxt = document.createElement("h3");
+        nameTxt.style="margin:0;";
+        nameTxt.innerHTML = name;
+        box.appendChild(nameTxt);
+        var datetime = new Date(datetime_isoString);
+        var datetimeTxt = document.createElement("span");
+        datetimeTxt.style.color = "var(--colour-darkgrey)";
+        datetimeTxt.innerHTML = "<i>" + datetime.getDate() + " " + utils.numToMonth(datetime.getMonth(),false) + " '" + datetime.getYear()%100 + " "
+        + String(datetime.getHours()).padStart(2, '0') + ":" + String(datetime.getMinutes()).padStart(2, '0') + "</i>";
+        box.appendChild(datetimeTxt);
+        var paragraph = document.createElement("p");
+        paragraph.textContent = msg;
+        paragraph.style="margin-top:0.5em; margin-bottom:0.25em;";
+        box.appendChild(paragraph);
+        box.style="width:100%; margin: 0.25em 0; padding:.5em; border:1px solid var(--colour-black); background:var(--colour-white)";
+        document.getElementById("msgs").appendChild(box);
+    }
+    utils.xhr_fetch(GUESTBOOK_SHEET + encodeURIComponent("SELECT * ORDER BY A DESC LIMIT "+GUESTBOOK_LOAD_LIMIT), function(err, txt){
+        document.getElementById("msgs").replaceChildren();
+        if(err){
+            var status = document.getElementById("guestbook_status");
+            status.style.color = 'red';
+            console.log(err);
+            status.textContent = "Cannot load guestbook! Please reload website and try again.";
+        }else{
+            txt.split("\n").forEach(function(line){
+                var tokens = utils.parseCSVLine(line);
+                if(!isNaN(new Date(tokens[0]).getTime())){
+                    addMsg(tokens[1], tokens[0], tokens[2]);   
+                }
+            });
+        }
+    });
+}
+
+window.guestbook_send = function(){
+    var name = document.getElementById("guestbook_name").value;
+    var msg = document.getElementById("guestbook_text").value;
+    if(name.trim()==""||msg.trim()==""){
+        utils.alert("Both the name/alias and message fields are required.");
+        return;
+    }
+    var status = document.getElementById("guestbook_status");
+    status.style.color = 'black';
+    status.textContent = "Posting...";
+    var payload = {
+        tab: "contact",
+        fields: Object.fromEntries(new FormData(document.getElementById("guestbook_form")))
+    };
+    utils.xhr_fetch(GUESTBOOK_ENDPOINT, function(err, txt){
+        if(err){
+            status.style.color = 'red';
+            status.textContent = "Not submitted - try again.";
+        }else{
+            var data;
+            try{data=JSON.parse(txt);}
+            catch(e){
+                status.style.color = 'red';
+                status.textContent = "Server was unable to receive message - try again.";
+                return;
+            }
+            if(data.result==="success"){
+                status.style.color = "green";
+                status.textContent = "Posted!";
+                guestbook_refresh();
+                document.getElementById("guestbook_form").reset();
+            }else{status.style.color = 'red'; status.textContent = "Something went wrong. Please try again later."}
+        }
+    },{
+        method: "POST",
+        headers:{"Content-Type":"text/plain"},
+        body: JSON.stringify(payload)
+    });
+}

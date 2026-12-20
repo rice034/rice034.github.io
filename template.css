@@ -187,7 +187,11 @@ input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="r
 
 
 
-*{cursor: inherit}
+*{
+    cursor: inherit; 
+    box-sizing: border-box;
+    scrollbar-color: var(--bg-colour2-tint) var(--colour-lightgrey); 
+}
 html{
     cursor: var(--cursor-default);
     box-sizing: border-box;
@@ -255,7 +259,7 @@ h1, h2, h3, h4{
 .banner{
     background: linear-gradient(to bottom, var(--bg-colour2-tint), var(--bg-colour2));
     width: auto;
-    height: 1.5em;
+    height: 2em;
     border-bottom: 3px double var(--colour-white);
     vertical-align: center;
     display: flex;
@@ -268,7 +272,7 @@ h1, h2, h3, h4{
 .banner.main{
     padding-left: 0px;
     padding-right: 1em;
-    height: 5em;
+    height: 5.5em;
     background: linear-gradient(to left, var(--bg-colour1-tint) 0%, var(--bg-colour1) 75%);
     border-bottom: 1px solid var(--colour-white);
 }
@@ -328,6 +332,11 @@ h1, h2, h3, h4{
 .toplink.right{
     border-left: 1px solid var(--colour-lightgrey);
     border-right: 0px solid var(--colour-lightgrey);
+}
+.toplink a, .toplink span{
+    text-overflow: clip;
+    white-space: nowrap;
+    overflow: hidden;
 }
 
 a.itembox{

@@ -36,7 +36,7 @@
     var ENDPOINT = "https://script.google.com/macros/s/AKfycbwEhX31EMUHTaKH45bQasfh1SsOex2aQv3I6YjB1hJ8oGveTLVIrUtYzl9mDdweo3Y/exec";
     function submitForm(){
         if(document.getElementById("form_name").value.trim()==""||document.getElementById("form_text").value.trim()==""){
-            alert("Both the name/alias and message fields are required.");
+            utils.alert("Both the name/alias and message fields are required.");
             return;
         }
         var status = document.getElementById("form_status");

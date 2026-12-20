@@ -9,6 +9,17 @@ export function confirm(str){
     return window.confirm(str);
 }
 
+export function parseCSVLine(line){
+    return line.match(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)
+    .map(value => value.replace(/,$/, "").trim())
+    .map(value => {
+        if(value.startsWith('"') && value.endsWith('"')){
+            return value.slice(1, -1).replace(/""/g, '"');
+        }
+        return value;
+    });
+}
+
 export function numToDay(num, long=true){
     switch(num){
         case 0: return long? "Sunday":"Sun";
@@ -83,57 +94,56 @@ export function stateAbbr(str){
         case "northwest territories": case "north-west territories": case "north west territories": return "N. W. T.";
         case "yukon": return "Yuk.";
         case "nunavut": return "Nvt.";
-        case "alabama":
-            case "alabama": return "Ala.";
-            case "alaska": return "Alaska";
-            case "arizona": return "Ariz.";
-            case "arkansas": return "Ark.";
-            case "california": return "Calif.";
-            case "colorado": return "Colo.";
-            case "connecticut": return "Conn.";
-            case "delaware": return "Del.";
-            case "florida": return "Fla.";
-            case "georgia": return "Ga.";
-            case "hawaii": return "Hawaii";
-            case "idaho": return "Idaho";
-            case "illinois": return "Ill.";
-            case "indiana": return "Ind.";
-            case "iowa": return "Iowa";
-            case "kansas": return "Kan.";
-            case "kentucky": return "Ky.";
-            case "louisiana": return "La.";
-            case "maine": return "Maine";
-            case "maryland": return "Md.";
-            case "massachusetts": return "Mass.";
-            case "michigan": return "Mich.";
-            case "minnesota": return "Minn.";
-            case "mississippi": return "Miss.";
-            case "missouri": return "Mo.";
-            case "montana": return "Mont.";
-            case "nebraska": return "Neb.";
-            case "nevada": return "Nev.";
-            case "new hampshire": return "N. H.";
-            case "new jersey": return "N. J.";
-            case "new mexico": return "N. Mex.";
-            case "new york": return "N. Y.";
-            case "north carolina": return "N. C.";
-            case "north dakota": return "N. Dak.";
-            case "ohio": return "Ohio";
-            case "oklahoma": return "Okla.";
-            case "oregon": return "Ore.";
-            case "pennsylvania": return "Penn.";
-            case "rhode island": return "R. I.";
-            case "south carolina": return "S. C.";
-            case "south dakota": return "S. Dak.";
-            case "tennessee": return "Tenn.";
-            case "texas": return "Tex.";
-            case "utah": return "Utah";
-            case "vermont": return "Vt.";
-            case "virginia": return "Va.";
-            case "washington": return "Wash.";
-            case "west virginia": return "W. Va.";
-            case "wisconsin": return "Wis.";
-            case "wyoming": return "Wyo";            
+        case "alabama": return "Ala.";
+        case "alaska": return "Alaska";
+        case "arizona": return "Ariz.";
+        case "arkansas": return "Ark.";
+        case "california": return "Calif.";
+        case "colorado": return "Colo.";
+        case "connecticut": return "Conn.";
+        case "delaware": return "Del.";
+        case "florida": return "Fla.";
+        case "georgia": return "Ga.";
+        case "hawaii": return "Hawaii";
+        case "idaho": return "Idaho";
+        case "illinois": return "Ill.";
+        case "indiana": return "Ind.";
+        case "iowa": return "Iowa";
+        case "kansas": return "Kan.";
+        case "kentucky": return "Ky.";
+        case "louisiana": return "La.";
+        case "maine": return "Maine";
+        case "maryland": return "Md.";
+        case "massachusetts": return "Mass.";
+        case "michigan": return "Mich.";
+        case "minnesota": return "Minn.";
+        case "mississippi": return "Miss.";
+        case "missouri": return "Mo.";
+        case "montana": return "Mont.";
+        case "nebraska": return "Neb.";
+        case "nevada": return "Nev.";
+        case "new hampshire": return "N. H.";
+        case "new jersey": return "N. J.";
+        case "new mexico": return "N. Mex.";
+        case "new york": return "N. Y.";
+        case "north carolina": return "N. C.";
+        case "north dakota": return "N. Dak.";
+        case "ohio": return "Ohio";
+        case "oklahoma": return "Okla.";
+        case "oregon": return "Ore.";
+        case "pennsylvania": return "Penn.";
+        case "rhode island": return "R. I.";
+        case "south carolina": return "S. C.";
+        case "south dakota": return "S. Dak.";
+        case "tennessee": return "Tenn.";
+        case "texas": return "Tex.";
+        case "utah": return "Utah";
+        case "vermont": return "Vt.";
+        case "virginia": return "Va.";
+        case "washington": return "Wash.";
+        case "west virginia": return "W. Va.";
+        case "wisconsin": return "Wis.";
+        case "wyoming": return "Wyo.";            
     }
     return str;
 }
