@@ -10,10 +10,19 @@ window.page_init = function(){
     document.getElementById("today").innerHTML = utils.numToDay(now.getDay()) + ", " + now.getDate() 
     + "<sup>" + utils.cardinalSuffix(now.getDate()) + "</sup> " 
     + utils.numToMonth(now.getMonth()) + " " + (1900+now.getYear()) + ".";
+    updateCursorImg();
 }
 
 window.page_resize = function(){
     
+}
+
+window.updateCursorImg = function(){
+    var str = root.getPropertyValue('--cursor-default').trim().split(",")[0].split("'")[1];
+    document.getElementById("cursor_pic").src = str;
+    str=str.substring(13, str.length-4).replaceAll("-"," ");
+    str=str.charAt(0).toUpperCase() + str.slice(1);
+    document.getElementById("cursor_name").textContent = str;
 }
 
 

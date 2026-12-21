@@ -10,6 +10,7 @@
         {"name": "projects/", "contents": [
             {"name": "index.html", "displayName": "(Index page)"},
             {"name": "fishy.html", "displayName": "Fishy F*ckery"},
+            {"name": "gamelib1.html", "displayName": "Gamelib1"},
             {"name": "mahjong_c.html", "displayName": "Mahjong_C"}
         ], "displayName": "Coding Projects"},
         

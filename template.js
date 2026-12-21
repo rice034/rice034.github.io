@@ -5,6 +5,7 @@ var root = getComputedStyle(document.documentElement);
 var TILING_COUNT = 8;
 var POSTERS_COUNT = 2;
 export var THEMES = ["original", "green", "autumn", "beige"];
+export var CURSORS = ["default", "upside-down"];
 
 if(document.addEventListener){
     document.addEventListener("DOMContentLoaded", loadLayout, false);
@@ -29,9 +30,12 @@ var headerHeight = 0;
 var footerHeight = 0;
 
 function template_init(){
+    window.setCursor = setCursor;
+    window.setNextCursor = setNextCursor;
     window.setTheme = setTheme;
     window.setNextTheme = setNextTheme;
     setTheme(Number(localStorage.getItem("preferred-theme")) || 0);
+    setCursor(Number(localStorage.getItem("cursor")) || 0);
     // spacing and stuff
     // var dpr = window.devicePixelRatio;
     // document.documentElement.style.zoom = (1/dpr).toString();
@@ -143,6 +147,19 @@ export function setTheme(idx){
     document.documentElement.dataset.theme = THEMES[idx];
     localStorage.setItem("preferred-theme", idx);
     reset_tiling();
+}
+
+export function setNextCursor(){
+    if(isNaN(localStorage.getItem("cursor"))){localStorage.setItem("cursor",-1);}
+    if(Number(localStorage.getItem("cursor"))==CURSORS.length-1){setCursor(0);}
+    else{
+        setCursor(Number(localStorage.getItem("cursor"))+1);
+    }
+}
+
+export function setCursor(idx){
+    document.documentElement.dataset.cursor = CURSORS[idx];
+    localStorage.setItem("cursor", idx);
 }
 
 

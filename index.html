@@ -10,16 +10,16 @@
 <body>
 <div id="sharedLayout"> </div>
 <template id="pageTemplate">
-    <h2>
-        this home page is a wip! <br>
-        check /about.html for more info, or use the site nav on the left to see other pages.
-    </h2> <br>
+    <h1><u>Maurice's BS</u></h1>
 
-    <div style="display: grid; grid-template-columns: repeat(6, 1fr); grid-gap: 8px; grid-auto-flow: row;">
+    <h2>
+        this home page is a wip! <img style="height:2em" src="/imgs/gallery/traffic_cone.png"><br>
+        check /about.html for more info, or use the site nav on the left to see other pages.
+    </h2> <br> I haven't got a damn clue how to style the home page so pardon the ugliness <br> <br> <br>
 
     <!--Guestbook-->
-    <div style="grid-column:span 3; min-width:15em; border: 3px double var(--colour-black); padding:.5em; background:var(--accent-bg1);">
-        <div style="display:flex; flex-direction:row; width:100%; max-width:100%; justify-content:center;">
+    <div style="width: 50%; min-width:15em; border: 3px double var(--colour-black); padding:.5em; background:var(--accent-bg1);">
+        <div class="centerDiv" style="width:100%; max-width:100%;">
             <h2 style="margin:0; padding:0;">
                 Guestbook__<img src="/imgs/gallery/pencil_left.png" style="height:1em; margin:0">
             </h2>
@@ -34,16 +34,26 @@
     <span id="guestbook_status"></span>         
     <br> <div style="height:.5em;"></div>
     <div id="msgs" style="width:100%; border:1px solid var(--colour-black); height:16em; overflow-y:scroll; padding: 0 .5em;"></div>
-    </div>
+    </div> <br>
 
-    <div style="max-height:7em; min-width:10em; border: 3px double var(--colour-black); padding:.5em; background:var(--colour-white); display:flex; flex-direction:column; justify-content:center; align-items:center; padding:4px;">
+    <!--Today's Date-->
+    <div class="centerDiv" style="width:33%; max-height:7em; min-width:10em; border: 3px double var(--colour-black); padding:.5em; background:var(--colour-white); flex-direction:column; padding:4px;">
         Today is
         <h3 id="today" style="text-align:center; margin:4px;"> </h3>
     </div> <br>
-
-    </div>
     
+    <!--Cursor selector-->
+    <div style="width:33%; border:1px solid black; padding:0.5em; flex-direction:column;" class="centerDiv">
+        <h3 class="centerText" style="margin:0"> Select your cursor!</h3>
+        <div class="centerDiv" style="margin: 0.5em 0;">
+        <img id="cursor_pic" style="width:3em; height:3em;">
+        <span style="max-width:100%;" id="cursor_name"></span> 
+        </div>
+        <button type="button" onclick="setNextCursor(); updateCursorImg();"> Try something else </button>
+    </div>
+
     <!--88x31s-->
+    <br>
     <a href="/"><img src="/imgs/badges/bs.gif"></a>
     <a href="https://github.com/rice034" target="/blank"><img src="/imgs/badges/github.png"></a>
     <a href="/fidgets/blackjack.html"><img src="/imgs/badges/blackjack.gif"></a>
@@ -52,5 +62,13 @@
 </template>
 <script type="module" src = "/template.js"> </script>
 <script type="module" src = "./index.js"> </script>
+<style>
+    .centerDiv{
+        display:flex; justify-content:center; align-items:center;
+    }
+    .centerText{
+        width:100%; text-align:center;
+    }
+</style>
 </body>
 </html>

@@ -88,6 +88,13 @@
     --beige-colour-black-tint: rgb(108, 54, 16);
 }
 
+:root[data-cursor="default"]{
+    --cursor-default: url('/imgs/cursor-default.png'), default;
+}
+:root[data-cursor="upside-down"]{
+    --cursor-default: url('/imgs/cursor-upside-down.png'), default;
+}
+
 :root[data-theme="original"] {
     --colour-white: var(--original-colour-white);
     --colour-lightgrey: var(--original-colour-lightgrey);
