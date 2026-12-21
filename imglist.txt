@@ -6,6 +6,8 @@
 /imgs/gallery/help.png
 /imgs/gallery/mj.png
 /imgs/gallery/move.png
+/imgs/gallery/pencil_left.png
+/imgs/gallery/pencil_right.png
 /imgs/gallery/rubbish_bin_16x16.png
 /imgs/gallery/traffic_cone.png
 /imgs/gallery/burgersim/bread.png

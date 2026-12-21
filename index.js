@@ -6,6 +6,10 @@ window.page_init = function(){
     //tick();
     //setInterval(tick, 1000); //updates per 1000ms i.e. 1s
     guestbook_refresh();
+    var now = new Date();
+    document.getElementById("today").innerHTML = utils.numToDay(now.getDay()) + ", " + now.getDate() 
+    + "<sup>" + utils.cardinalSuffix(now.getDate()) + "</sup> " 
+    + utils.numToMonth(now.getMonth()) + " " + (1900+now.getYear()) + ".";
 }
 
 window.page_resize = function(){
@@ -26,7 +30,7 @@ window.guestbook_refresh = function(){
     document.getElementById("msgs").appendChild(loadingmsg);
     function addMsg(name, datetime_isoString, msg){
         var box = document.createElement("div");
-        var nameTxt = document.createElement("h3");
+        var nameTxt = document.createElement("h4");
         nameTxt.style="margin:0;";
         nameTxt.innerHTML = name;
         box.appendChild(nameTxt);
