@@ -25,6 +25,8 @@
 /imgs/posters/poster1.gif
 /imgs/posters/poster2.gif
 /imgs/gallery/burger.gif
+/imgs/gallery/explosion1.gif
+/imgs/gallery/explosion2.gif
 /imgs/gallery/fortunecookie.gif
 /imgs/gallery/page.gif
 /imgs/gallery/rick.gif
