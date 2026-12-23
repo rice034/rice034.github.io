@@ -6,6 +6,7 @@ var TILING_COUNT = 8;
 var POSTERS_COUNT = 2;
 export var THEMES = ["original", "green", "autumn", "beige"];
 export var CURSORS = ["default", "upside-down"];
+export var HAS_MOUSE = !window.matchMedia('(pointer: coarse)').matches;
 
 if(document.addEventListener){
     document.addEventListener("DOMContentLoaded", loadLayout, false);

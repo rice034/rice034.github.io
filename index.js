@@ -1,5 +1,5 @@
 import * as utils from "/utils.js";
-import { minContentHeight } from "/template.js";
+import { minContentHeight, HAS_MOUSE } from "/template.js";
 var root = getComputedStyle(document.documentElement);
 
 window.page_init = function(){
@@ -11,6 +11,9 @@ window.page_init = function(){
     + "<sup>" + utils.cardinalSuffix(now.getDate()) + "</sup> " 
     + utils.numToMonth(now.getMonth()) + " " + (1900+now.getYear()) + ".";
     updateCursorImg();
+    if(HAS_MOUSE){
+        document.getElementById("browseWithComputer").hidden = true;
+    }
 }
 
 window.page_resize = function(){

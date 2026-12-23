@@ -1,5 +1,6 @@
 /imgs/gallery/arrow_right.png
 /imgs/gallery/chocolateChipCookie.png
+/imgs/gallery/computer.png
 /imgs/gallery/file.png
 /imgs/gallery/folder.png
 /imgs/gallery/fortunecookie.png
