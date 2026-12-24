@@ -27,7 +27,6 @@ window.page_init = function(){
     maindiv = document.getElementById("maindiv");
     cardHeight = utils.emToPx(maindiv, 5); cardWidth = utils.emToPx(maindiv, 3.5);
     var observer = new ResizeObserver(function(){
-        console.log(document.getElementById("pageContent").scrollHeight);
         right.style.minHeight = "1px";
         right.style.minHeight = "calc("+document.getElementById("pageContent").scrollHeight+"px - 8em)";
         right.style.height = Math.max(left.offsetHeight) + "px";
@@ -72,7 +71,7 @@ function tick(){
             tmp.style = "writing-mode: vertical-rl; text-orientation: mixed;";
             handdivs[handdivs.length-1].append(tmp);
             var tmp2 = document.createElement("span");
-            tmp2.style="width:3em; display:inline-block; text-align:center;";
+            tmp2.style="width:3em; min-width:3em; display:inline-block; text-align:center;";
             tmp2.id = "lbl"+idx;
             handdivs[handdivs.length-1].append(tmp2);
             maindiv.append(handdivs[handdivs.length-1]);

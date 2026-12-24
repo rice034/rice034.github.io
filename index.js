@@ -9,9 +9,10 @@ window.page_init = function(){
     var now = new Date();
     document.getElementById("today").innerHTML = utils.numToDay(now.getDay()) + ", " + now.getDate() 
     + "<sup>" + utils.cardinalSuffix(now.getDate()) + "</sup> " 
-    + utils.numToMonth(now.getMonth()) + " " + (1900+now.getYear()) + ".";
+    + utils.numToMonth(now.getMonth()+1) + " " + (1900+now.getYear()) + ".";
     updateCursorImg();
     if(HAS_MOUSE){
+        console.log("x");
         document.getElementById("browseWithComputer").hidden = true;
     }
 }
