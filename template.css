@@ -80,9 +80,9 @@
     --beige-bg-colour2-tint: sienna;
     --beige-bg-colour-light: wheat;
     --beige-bg-colour-lighter: rgb(255, 255, 248);
-    --beige-accent-colour1: mediumturquoise;
-    --beige-accent-colour1-tint: aqua;
-    --beige-accent-bg1: paleturquoise;
+    --beige-accent-colour1: gold;
+    --beige-accent-colour1-tint: rgb(255, 234, 113);
+    --beige-accent-bg1: rgb(255, 240, 188);
     --beige-a-colour: RoyalBlue;
     --beige-a-clicked: DarkMagenta;
     --beige-colour-black-tint: rgb(108, 54, 16);
@@ -268,6 +268,13 @@ h1, h2, h3, h4{
 .header a:visited{color: var(--header-colour);}
 .header a:hover, .toplink span:hover{color: var(--accent-colour1); font-weight: 700;}
 
+a.unchangingLink:visited, a.unchangingLink:hover, a.unchangingLink:active, a.unchangingLink{
+    color: inherit;
+    text-decoration: inherit;
+    background: inherit;
+    font-weight: inherit;
+}
+
 .banner{
     background: linear-gradient(to bottom, var(--bg-colour2-tint), var(--bg-colour2));
     width: auto;
@@ -349,6 +356,13 @@ h1, h2, h3, h4{
     text-overflow: clip;
     white-space: nowrap;
     overflow: hidden;
+}
+
+.centerDiv{
+    display:flex; justify-content:center; align-items:center; align-content:center;
+}
+.centerText{
+    width:100%; text-align:center;
 }
 
 a.itembox{

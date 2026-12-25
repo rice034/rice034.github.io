@@ -30,6 +30,7 @@
 /imgs/gallery/explosion2.gif
 /imgs/gallery/fortunecookie.gif
 /imgs/gallery/page.gif
+/imgs/gallery/poop.gif
 /imgs/gallery/rick.gif
 /imgs/gallery/rubbish_bin.gif
 /imgs/badges/blackjack.gif

@@ -2,9 +2,18 @@
 
 <div class = "header" id="template_header">
 <div class = "banner main">
-    <a href="/">
-        <img src="/imgs/banner_logo.png" title="Home page" style="height:100%;">
+    <a href="/" style="height:100%; width:fit-content; margin:0 1em; background: none;" class="unchangingLink" title="Home page">
+        <div class="centerDiv" style="height:100%; display:flex; gap:1em;">
+            <img src="/imgs/gallery/poop.gif" style="height: 4em;">
+            <div style="font-family: var(--header-font); display:flex; flex-direction: column;">
+                <span style="font-size:1.1em; transform: scaleX(1.2); transform-origin: left;"><i>Maurice's</i></span>
+                <span style="font-size:2em; -webkit-text-stroke: 1px var(--colour-white);">
+                    <b>B. S.</b>
+                </span>
+            </div>
+        </div>             
     </a>
+    <img src="/imgs/banner_logo.png" style="height:100%;">
     <div style = "flex: 1"> </div>
     <div class = "weatherbox">
         <div style="flex:1;"></div>
@@ -23,7 +32,7 @@
         <div class = "toplink"> <a href="/journals/index.html"> Journals & Collections </a> </div>
         <div class = "toplink"> <a href="/fidgets/index.html"> Fidgets & Stuff </a> </div>
         <div class = "toplink"> <a href="/projects/index.html"> Coding Projects </a> </div>
-        <div class = "toplink" id="template_mitosis1"> <span onclick="template_mitosis();" title="Mitosis button" style="cursor:var(--cursor-pointer);"> Mitosis </span> </div>
+        <div class = "toplink" id="template_mitosis1" style="border-right:0;"> <span onclick="template_mitosis();" title="Mitosis button" style="cursor:var(--cursor-pointer);"> Mitosis </span> </div>
     </div>
     <div style="flex: 1;"></div>
     <div class = "toplink right"> <a href="#" onclick="event.preventDefault(); setNextTheme();" title="Change colour scheme"> <img src="/imgs/colour.png" style="height:1.25em"> </a> </div>
