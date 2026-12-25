@@ -243,7 +243,11 @@ function tick(){
     drawClock();
 }
 
+var colonised = false;
+
 function template_colonise(){
+    if(colonised){return;}
+    colonised = true;
     var pageContent = document.getElementById("pageContent");
     pageContent.replaceChildren();
     pageContent.style = "display:flex; flex-direction:column;";
