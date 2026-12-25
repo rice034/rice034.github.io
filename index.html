@@ -10,9 +10,7 @@
 <body>
 <div id="sharedLayout"> </div>
 <template id="pageTemplate">
-    <h1><u>Maurice's BS</u></h1>
-
-
+    <h1><u>Maurice's B.S.</u></h1>
     <div id="browseWithComputer">
     <div class="centerDiv" style="margin:1em;">
         <div style="border: 1px solid var(--colour-black); width:clamp(18em, 50%, 24em); padding: .5em .5em;"> 
@@ -26,53 +24,77 @@
         </div>
     </div> </div>
 
-    <div class="centerDiv" style="width:15em; height:7.5em; background-image:url(/imgs/gallery/explosion2.gif); background-repeat:no-repeat; background-size: cover;">
-        <span class="centerText"> <b>RANDOM<br>BULLSHIT<br>GO!!!</b></span>   
-    </div>
-
-    <h2>
+    <h3>
         the website (especially this home page) is a wip! <img style="height:2em" src="/imgs/gallery/traffic_cone.png"><br>
         check <a href="/about.html">/about.html</a> for more info, or use the site nav on the left to see other pages.
-    </h2> <br> I haven't got a damn clue how to style the home page so pardon the ugliness
+    </h3> <br> I haven't got a damn clue how to style the home page so pardon the ugliness
 
     <div class="centerDiv" style="margin:.5em 0;">
-        <div class="centerDiv" style="width:round(down, 90%, 32px); background-repeat: repeat-x; height:2em; background-image:url(imgs/goto.png); background-position: 0% 50%;">
+        <div class="centerDiv" style="width:round(down, calc(100% - 5em), 32px); background-repeat: repeat-x; height:2em; background-image:url(/imgs/gallery/poop.gif); background-position: 0% 50%;">
     </div> </div>
 
-    <!--Guestbook-->
-    <div style="width: 50%; min-width:15em; border: 3px double var(--colour-black); padding:.5em; background:var(--accent-bg1);">
-        <div class="centerDiv" style="width:100%; max-width:100%;">
-            <h2 style="margin:0; padding:0;">
-                Guestbook__<img src="/imgs/gallery/pencil_left.png" style="height:1em; margin:0">
-            </h2>
-        </div>
-        <form id="guestbook_form">
-        <label> Name (or alias)<br> <input id="guestbook_name" name="name" required style="width:100%; min-width:100%;" /></label>
-        <br> <div style="height:.5em;"></div>
-        <label> Message<br> <textarea id="guestbook_text" name="message" required style="height:2em; min-height:2em; max-height:4em; width:100%; min-width:100%; resize: vertical;"></textarea></label>      
-        <br>
-        <button type="button" onclick="guestbook_send();"> Post! </button>
-    </form>
-    <span id="guestbook_status"></span>         
-    <br> <div style="height:.5em;"></div>
-    <div id="msgs" style="width:100%; border:1px solid var(--colour-black); height:16em; overflow-y:scroll; padding: 0 .5em;"></div>
-    </div> <br>
+    <div class="centerDiv">
+    <div style="display:flex; gap:1em; margin:0; padding:0; width:100%; max-width:80em;">
+        <!--Left div-->
+        <div style="width:65%;">
+            <!--Guestbook-->
+            <div style="width: 100%; min-width:15em; border: 3px double var(--colour-black); padding:.5em; background:var(--accent-bg1);">
+                <div class="centerDiv" style="width:100%; max-width:100%;">
+                    <h2 style="margin:0; padding:0;">
+                        Guestbook__<img src="/imgs/gallery/pencil_left.png" style="height:1em; margin:0">
+                    </h2>
+                </div>
+                <form id="guestbook_form">
+                <label> Name (or alias)<br> <input id="guestbook_name" name="name" required style="width:100%; min-width:100%;" /></label>
+                <br> <div style="height:.5em;"></div>
+                <label> Message<br> <textarea id="guestbook_text" name="message" required style="height:2em; min-height:2em; max-height:4em; width:100%; min-width:100%; resize: vertical;"></textarea></label>      
+                <br>
+                <button type="button" onclick="guestbook_send();"> Post! </button>
+            </form>
+            <span id="guestbook_status"></span>         
+            <br> <div style="height:.5em;"></div>
+            <div id="msgs" style="width:100%; border:1px solid var(--colour-black); height:16em; overflow-y:scroll; padding: 0 .5em;"></div>
+            </div> <br>
 
-    <!--Today's Date-->
-    <div class="centerDiv" style="width:33%; max-height:7em; min-width:10em; border: 3px double var(--colour-black); padding:.5em; background:var(--colour-white); flex-direction:column; padding:4px;">
-        Today is
-        <h3 id="today" style="text-align:center; margin:4px;"> </h3>
-    </div> <br>
-    
-    <!--Cursor selector-->
-    <div style="width:33%; border:1px solid var(--colour-black); padding:0.5em; flex-direction:column;" class="centerDiv">
-        <h3 class="centerText" style="margin:0"> Select your cursor!</h3>
-        <div class="centerDiv" style="margin: 0.5em 0;">
-        <img id="cursor_pic" style="width:3em; height:3em;">
-        <span style="max-width:100%;" id="cursor_name"></span> 
+            <!--Featured crap-->
+            <div style="width:100%; max-width:100%; border:1px solid var(--colour-black); padding:0.5em; flex-direction:column;" class="centerDiv">
+                <h3 class="centerText" style="margin:0"> Featured project</h3>
+                Some people have fancy portfolios. Mine... ain't much but it's honest work.
+                <div style="height:.5em; width:100%;"></div>            
+                <a class="itembox" style="width:100%; margin-bottom:0;"data-img="/projects/icons/mahjong_c.png" data-title="MAHJONG_C" data-text="HK Mahjong emulator & bot framework." data-link="/projects/mahjong_c.html"></a>
+                <a class="itembox" style="width:100%; margin-bottom:0;"data-img="/imgs/gallery/traffic_cone.png" data-title="Gamelib1" data-text="Lightweight game engine (WIP!!)" data-link="/projects/mahjong_c.html"></a>
+                <a class="itembox" style="width:100%; margin-bottom:0;"data-img="/imgs/gallery/folder.png" data-title="See more!" data-text="Browse my list of projects." data-link="/projects/index.html"></a>
+            </div> <br>
+
         </div>
-        <button type="button" onclick="setNextCursor(); updateCursorImg();"> Try something else </button>
-    </div> <br>
+
+        <!--Right div-->
+        <div style="width:35%;"> 
+            <!--Today's Date-->
+            <div class="centerDiv" style="width:100%; max-height:7em; min-width:10em; border: 3px double var(--colour-black); padding:.5em; background:var(--colour-white); flex-direction:column; padding:4px;">
+                Today is
+                <h3 id="today" style="text-align:center; margin:4px;"> </h3>
+            </div> <br>
+            
+            <!--Cursor selector-->
+            <div style="width:100%; border:1px solid var(--colour-black); padding:0.5em; flex-direction:column;" class="centerDiv">
+                <h3 class="centerText" style="margin:0"> Select your cursor!</h3>
+                <div class="centerDiv" style="margin: 0.5em 0;">
+                <img id="cursor_pic" style="width:3em; height:3em;">
+                <span style="max-width:100%;" id="cursor_name"></span> 
+                </div>
+                <button type="button" onclick="setNextCursor(); updateCursorImg();"> Try something else </button>
+            </div> <br>
+
+            <div class="centerDiv" style="margin:0; padding:0; width:100%; height:7.5em;">
+                <div class="centerDiv" style="width:15em; max-width:100%; height:100%; background-image:url(/imgs/gallery/explosion2.gif); background-repeat:no-repeat; background-size: 100% 100%;">
+                    <span class="centerText"> <b>RANDOM<br>BULLSHIT<br>GO!!!</b></span>   
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </div>
 
     <!--88x31s-->
     <br>
