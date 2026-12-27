@@ -18,7 +18,6 @@ window.page_init = function(){
                 var spanColumn = img.naturalWidth/8;
                 var spanRow = img.naturalHeight/8; 
                 if(img.src.slice(-4).toLowerCase()!=".gif"&&(spanColumn>12||spanRow>12)){
-                    console.log('x');
                     spanColumn *= .5;
                     spanRow *= .5;
                 }
@@ -54,7 +53,7 @@ window.clickHandler = function(src, enabled){ // return: only works if enabled=f
             if(!enabled){return true;}
             window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ", '_blank').focus();
             break;
-        case "imgs/gallery/fortunecookie.png": case "imgs/gallery/fortunecookie.gif": 
+        case "/imgs/gallery/fortunecookie.png": case "/imgs/gallery/fortunecookie.gif": 
             if(!enabled){return true;}
             window.location.href = "/fidgets/fortunecookie.html";
             break;    

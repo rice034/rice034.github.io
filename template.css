@@ -4,11 +4,11 @@
     --text-font: "Cambria", "Times New Roman", serif;
     --min-width: 48em;
     --cursor-default: url('/imgs/cursor-default.png'), default;
-    --cursor-pointer: url('/imgs/cursor-pointer.png'), pointer;
+    --cursor-pointer: url('/imgs/cursor-pointer.png') 7 0, pointer;
     --cursor-not-allowed: url('/imgs/cursor-not-allowed.png'), not-allowed;
     --cursor-grab: url('/imgs/cursor-grab.png'), grab;
     --cursor-grabbing: url('/imgs/cursor-grabbing.png'), grabbing;
-    --cursor-text: url('/imgs/cursor-text.png'), text;
+    --cursor-text: url('/imgs/cursor-text.png') 1 1, text;
     /* leave bg colour 2 and accent colour 1 as a name */
 
     /* ORIGINAL THEME */
@@ -92,13 +92,23 @@
     --cursor-default: url('/imgs/cursor-default.png'), default;
 }
 :root[data-cursor="upside-down"]{
-    --cursor-default: url('/imgs/cursor-upside-down.png'), default;
+    --cursor-default: url('/imgs/cursor-upside-down.png') 0 18, default;
 }
 :root[data-cursor="pencil"]{
-    --cursor-default: url('/imgs/cursor-pencil.png'), default;
+    --cursor-default: url('/imgs/cursor-pencil.png') 0 19, default;
+    --cursor-pointer: --cursor-default;
+    --cursor-not-allowed: --cursor-default;
+    --cursor-grab: --cursor-default;
+    --cursor-grabbing: --cursor-default;
+    --cursor-text: --cursor-default;
 }
 :root[data-cursor="crosshair"]{
-    --cursor-default: url('/imgs/cursor-crosshair.png'), default;
+    --cursor-default: url('/imgs/cursor-crosshair.png') 9 9, default;
+    --cursor-pointer: --cursor-default;
+    --cursor-not-allowed: --cursor-default;
+    --cursor-grab: --cursor-default;
+    --cursor-grabbing: --cursor-default;
+    --cursor-text: --cursor-default;
 }
 
 :root[data-theme="original"] {
@@ -244,6 +254,7 @@ button:disabled{
 }
 
 body{
+    cursor: var(--cursor-default);
     min-width:var(--min-width);
     min-height:100vh;
     display: flex; flex-direction: column;

@@ -50,7 +50,7 @@ window.guestbook_refresh = function(){
         var datetime = new Date(datetime_isoString);
         var datetimeTxt = document.createElement("span");
         datetimeTxt.style.color = "var(--colour-darkgrey)";
-        datetimeTxt.innerHTML = "<i>" + datetime.getDate() + " " + utils.numToMonth(datetime.getMonth(),false) + " '" + datetime.getYear()%100 + " "
+        datetimeTxt.innerHTML = "<i>" + datetime.getDate() + " " + utils.numToMonth(datetime.getMonth()+1,false).toUpperCase() + " '" + datetime.getYear()%100 + " "
         + String(datetime.getHours()).padStart(2, '0') + ":" + String(datetime.getMinutes()).padStart(2, '0') + "</i>";
         box.appendChild(datetimeTxt);
         var paragraph = document.createElement("p");
