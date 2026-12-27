@@ -54,6 +54,10 @@ window.clickHandler = function(src, enabled){ // return: only works if enabled=f
             if(!enabled){return true;}
             window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ", '_blank').focus();
             break;
+        case "imgs/gallery/fortunecookie.png": case "imgs/gallery/fortunecookie.gif": 
+            if(!enabled){return true;}
+            window.location.href = "/fidgets/fortunecookie.html";
+            break;    
     }
     return false;
 }

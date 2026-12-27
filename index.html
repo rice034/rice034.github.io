@@ -13,7 +13,7 @@
     <h1><u>Maurice's B.S.</u></h1>
     <div id="browseWithComputer">
     <div class="centerDiv" style="margin:1em;">
-        <div style="border: 1px solid var(--colour-black); width:clamp(18em, 50%, 24em); padding: .5em .5em;"> 
+        <div style="background: var(--colour-white); border: 1px solid var(--colour-black); width:clamp(18em, 50%, 24em); padding: .5em .5em;"> 
             <div style="display:flex;" class="centerDiv"> 
                 <img src="/imgs/gallery/computer.png" style="height: 2em;margin-right:.5em;">
                 <h3 style="height:100%; margin:0;"> Consider browsing with a computer! </h3>
@@ -24,9 +24,6 @@
         </div>
     </div> </div>
 
-    <h3>
-        the website (especially this home page) is a wip! <img style="height:2em" src="/imgs/gallery/traffic_cone.png"><br>
-        check <a href="/about.html">/about.html</a> for more info, or use the site nav on the left to see other pages.
     </h3> <br> I haven't got a damn clue how to style the home page so pardon the ugliness
 
     <div class="centerDiv" style="margin:.5em 0;">
@@ -36,16 +33,16 @@
     <div class="centerDiv">
     <div style="display:flex; gap:1em; margin:0; padding:0; width:100%; max-width:80em;">
         <!--Left div-->
-        <div style="width:65%;">
+        <div style="width:60%;">
             
             <!--Featured crap-->
-            <div style="width:100%; max-width:100%; background: linear-gradient(to top right, palegoldenrod, white); border:3px ridge var(--colour-black); padding:0.5em; flex-direction:column;" class="centerDiv">
+            <div style="width:100%; max-width:100%; background: linear-gradient(to top right, var(--accent-colour1), white); border:3px ridge var(--colour-black); padding:0.5em; flex-direction:column;" class="centerDiv">
                 <h2 class="centerText" style="margin:0"> Featured projects</h2>
-                Some people have fancy portfolios. Mine... at least I have a shiny golden &lt;div&gt; element putting them on display.
+                Some people have fancy portfolios. Mine... has a shiny &lt;div&gt; element putting them on display.
                 <div style="height:.5em; width:100%;"></div>            
                 <a class="itembox" style="width:100%; margin-bottom:0;"data-img="/projects/icons/mahjong_c.png" data-title="MAHJONG_C" data-text="HK Mahjong emulator & bot framework." data-link="/projects/mahjong_c.html"></a>
-                <a class="itembox" style="width:100%; margin-bottom:0;"data-img="/imgs/gallery/traffic_cone.png" data-title="Gamelib1" data-text="Lightweight game engine (WIP!!)" data-link="/projects/mahjong_c.html"></a>
-                <a class="itembox" style="width:100%; margin-bottom:0;"data-img="/imgs/gallery/folder.png" data-title="See more!" data-text="Browse my list of projects." data-link="/projects/index.html"></a>
+                <a class="itembox" style="width:100%; margin-bottom:0;"data-img="/imgs/gallery/traffic_cone.png" data-title="Gamelib1" data-text="Lightweight game engine (WIP!!)" data-link="/projects/gamelib1.html"></a>
+                <a class="itembox" style="width:100%; margin-bottom:0;"data-img="/imgs/folder.png" data-title="See more!" data-text="Browse my list of projects." data-link="/projects/index.html"></a>
             </div> <br>
             
             <!--Guestbook-->
@@ -70,15 +67,78 @@
         </div>
 
         <!--Right div-->
-        <div style="width:35%;"> 
+        <div style="width:40%;"> 
             <!--Today's Date-->
-            <div class="centerDiv" style="width:100%; max-height:7em; min-width:10em; border: 3px double var(--colour-black); padding:.5em; background:var(--colour-white); flex-direction:column; padding:4px;">
+            <div class="centerDiv" style="margin-bottom:1em; width:100%; max-height:5.5em; min-width:10em; border: 3px double var(--colour-black); padding:.5em; background:var(--colour-white); flex-direction:column; padding:4px;">
                 Today is
                 <h3 id="today" style="text-align:center; margin:4px;"> </h3>
+            </div>
+
+            <!--Quick Nav-->
+            <div style="width:100%; max-width:100%; background: var(--accent-bg1); border:3px ridge var(--colour-black); padding:0.5em; flex-direction:column;" class="centerDiv">
+                <h2 class="centerText centerDiv" style="margin:0; padding:0;"> 
+                    <img src="/imgs/goto.png" style="height:1em;">
+                    Quick Nav
+                </h2>
+                Browse my crap!
+                <div style="height:.5em; width:100%;"></div>
+                <div style="display:grid; width:100%; justify-content:center; grid-template-columns:repeat(auto-fit, min(max(50%, 6em), 6em)); gap:.5em;">
+                <a title="/JOURNALS/INDEX.HTML" href="/journals/index.html" style="width:100%; border:1px solid var(--colour-black); background:var(--colour-white); padding:.25em; margin:0; gap:0; flex-direction: column;" class="centerDiv unchangingLink">
+                    <img src="/imgs/gallery/journal.png" style="width:3em; height:3em; margin:0; gap:0; padding:0;">
+                    <h4 style="margin:0; gap:0; padding:0; line-clamp:2;" class="centerText">Journals & Collections</h4>
+                </a>
+                <a title="/FIDGETS/INDEX.HTML" href="/fidgets/index.html" style="width:100%; border:1px solid var(--colour-black); background:var(--colour-white); padding:.25em; margin:0; gap:0; flex-direction: column;" class="centerDiv unchangingLink">
+                    <img src="/imgs/gallery/fidgets.png" style="width:3em; height:3em; margin:0; gap:0; padding:0;">
+                    <h4 style="margin:0; gap:0; padding:0; line-clamp:2;" class="centerText">Fidgets & Stuff</h4>
+                </a>
+                <a title="/PROJECTS/INDEX.HTML" href="/projects/index.html" style="width:100%; border:1px solid var(--colour-black); background:var(--colour-white); padding:.25em; margin:0; gap:0; flex-direction: column;" class="centerDiv unchangingLink">
+                    <img src="/imgs/gallery/code.png" style="width:3em; height:3em; margin:0; gap:0; padding:0;">
+                    <h4 style="margin:0; gap:0; padding:0; line-clamp:2;" class="centerText">Coding Projecs</h4>
+                </a>
+                <a title="/GALLERY.HTML" href="/gallery.html" style="width:100%; border:1px solid var(--colour-black); background:var(--colour-white); padding:.25em; margin:0; gap:0; flex-direction: column;" class="centerDiv unchangingLink">
+                    <img src="/imgs/gallery/gallery.png" style="width:3em; height:3em; margin:0; gap:0; padding:0;">
+                    <h4 style="margin:0; gap:0; padding:0; line-clamp:2;" class="centerText">Gallery</h4>
+                </a>
+                <a title="/HELP.HTML" href="/help.html" style="width:100%; border:1px solid var(--colour-black); background:var(--colour-white); padding:.25em; margin:0; gap:0; flex-direction: column;" class="centerDiv unchangingLink">
+                    <img src="/imgs/gallery/help.png" style="width:3em; height:3em; margin:0; gap:0; padding:0;">
+                    <h4 style="margin:0; gap:0; padding:0; line-clamp:2;" class="centerText">Help & FAQ</h4>
+                </a>
+                <a title="/ABOUT.HTML" href="/about.html" style="width:100%; border:1px solid var(--colour-black); background:var(--colour-white); padding:.25em; margin:0; gap:0; flex-direction: column;" class="centerDiv unchangingLink">
+                    <img src="/imgs/gallery/info.png" style="width:3em; height:3em; margin:0; gap:0; padding:0;">
+                    <h4 style="margin:0; gap:0; padding:0; line-clamp:2;" class="centerText">About...</h4>
+                </a>
+                <a title="/CONTACT.HTML" href="/contact.html" style="width:100%; border:1px solid var(--colour-black); background:var(--colour-white); padding:.25em; margin:0; gap:0; flex-direction: column;" class="centerDiv unchangingLink">
+                    <img src="/imgs/gallery/contact.png" style="width:3em; height:3em; margin:0; gap:0; padding:0;">
+                    <h4 style="margin:0; gap:0; padding:0; line-clamp:2;" class="centerText">Contact</h4>
+                </a>
+                <a title="/CREDIT.HTML" href="/credit.html" style="width:100%; border:1px solid var(--colour-black); background:var(--colour-white); padding:.25em; margin:0; gap:0; flex-direction: column;" class="centerDiv unchangingLink">
+                    <img src="/imgs/gallery/file.png" style="width:3em; height:3em; margin:0; gap:0; padding:0;">
+                    <h4 style="margin:0; gap:0; padding:0; line-clamp:2;" class="centerText">Credits</h4>
+                </a>
+
+                </div>
             </div> <br>
-            
+
+            <!--WIP msg-->
+            <div style="margin-bottom:1em; background: var(--colour-white); border: 1px solid var(--colour-black); width:100%; padding: .5em .5em;"> 
+                <div style="display:flex;" class="centerDiv"> 
+                    <img src="/imgs/gallery/traffic_cone.png" style="height: 2em;margin-right:.5em;">
+                    <h3 style="height:100%; margin:0;"> This website is a WIP! </h3>
+                </div>
+                <p style="margin:.5em 0;">
+                You might encounter seemingly unfinished pages. That is because they bloody well are.</p>
+            </div>
+
+            <!--Random bullshit go-->
+            <div class="centerDiv" style="margin:0; padding:0; width:100%; height:7.5em;">
+                <div class="centerDiv" style="margin-bottom: 1em; width:15em; max-width:100%; height:100%; background-image:url(/imgs/gallery/explosion2.gif); background-repeat:no-repeat; background-size: 100% 100%;">
+                    <span class="centerText"> <b>RANDOM<br>BULLSHIT<br>GO!!!</b></span>   
+                </div>
+            </div>
+
+        
             <!--Cursor selector-->
-            <div style="width:100%; background: var(--colour-white); border:1px solid var(--colour-black); padding:0.5em; flex-direction:column;" class="centerDiv">
+            <div style="margin-bottom:1em; width:100%; background: var(--colour-white);  border:1px solid var(--colour-black); padding:0.5em; flex-direction:column;" class="centerDiv">
                 <h2 class="centerText" style="margin:0;"> Select your cursor!</h2>
                 <div class="centerDiv" style="margin: 0.5em 0;">
                 <img id="cursor_pic" style="width:3em; height:3em;">
@@ -86,12 +146,7 @@
                 </div>
                 <button type="button" onclick="setNextCursor(); updateCursorImg();"> Try something else </button>
             </div> <br>
-
-            <div class="centerDiv" style="margin:0; padding:0; width:100%; height:7.5em;">
-                <div class="centerDiv" style="width:15em; max-width:100%; height:100%; background-image:url(/imgs/gallery/explosion2.gif); background-repeat:no-repeat; background-size: 100% 100%;">
-                    <span class="centerText"> <b>RANDOM<br>BULLSHIT<br>GO!!!</b></span>   
-                </div>
-            </div>
+    
         </div>
 
     </div>

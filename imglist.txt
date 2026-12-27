@@ -1,10 +1,16 @@
 /imgs/gallery/arrow_right.png
 /imgs/gallery/chocolateChipCookie.png
+/imgs/gallery/code.png
 /imgs/gallery/computer.png
+/imgs/gallery/contact.png
+/imgs/gallery/fidgets.png
 /imgs/gallery/file.png
 /imgs/gallery/folder.png
 /imgs/gallery/fortunecookie.png
+/imgs/gallery/gallery.png
 /imgs/gallery/help.png
+/imgs/gallery/info.png
+/imgs/gallery/journal.png
 /imgs/gallery/mj.png
 /imgs/gallery/move.png
 /imgs/gallery/pencil_left.png

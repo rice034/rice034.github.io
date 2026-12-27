@@ -94,6 +94,12 @@
 :root[data-cursor="upside-down"]{
     --cursor-default: url('/imgs/cursor-upside-down.png'), default;
 }
+:root[data-cursor="pencil"]{
+    --cursor-default: url('/imgs/cursor-pencil.png'), default;
+}
+:root[data-cursor="crosshair"]{
+    --cursor-default: url('/imgs/cursor-crosshair.png'), default;
+}
 
 :root[data-theme="original"] {
     --colour-white: var(--original-colour-white);
@@ -176,13 +182,13 @@
 }
 
 a, button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"], 
-select, summary, input[type="image"], [role="link"], [role="tab"],
+select, select option, summary, input[type="image"], [role="link"], [role="tab"],
 [role="menuitem"], [role="option"], [role="checkbox"], [role="radio"], 
 [role="switch"], [role="treeitem"], [onclick], input[type="range"], [role="slider"]{
     cursor: var(--cursor-pointer);
 }
 
-[role="textbox"], input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]), textarea, [contenteditable="true"]{
+[role="textbox"], input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="reset"]):not([type="range"]), textarea, [contenteditable="true"]{
     cursor: var(--cursor-text);
 }
 

@@ -58,7 +58,7 @@ window.guestbook_refresh = function(){
         paragraph.style="margin-top:0.5em; margin-bottom:0.25em;";
         box.appendChild(paragraph);
         box.style="width:100%; margin: 0.25em 0; padding:.5em; border:1px solid var(--colour-black); background:var(--colour-white)";
-        document.getElementById("msgs").appendChild(box);
+        document.getElementById("msgs").prepend(box);
     }
     utils.xhr_fetch(GUESTBOOK_SHEET + encodeURIComponent("SELECT * ORDER BY A DESC LIMIT "+GUESTBOOK_LOAD_LIMIT), function(err, txt){
         document.getElementById("msgs").replaceChildren();
