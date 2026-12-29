@@ -39,6 +39,8 @@
 /imgs/gallery/poop.gif
 /imgs/gallery/rick.gif
 /imgs/gallery/rubbish_bin.gif
+/imgs/gallery/star1.gif
+/imgs/gallery/star2.gif
 /imgs/badges/blackjack.gif
 /imgs/badges/bs.gif
 /imgs/weather/clear_day.gif

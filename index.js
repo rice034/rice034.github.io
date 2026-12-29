@@ -2,9 +2,15 @@ import * as utils from "/utils.js";
 import { minContentHeight, HAS_MOUSE } from "/template.js";
 var root = getComputedStyle(document.documentElement);
 
+var star1; var star3; var uselessBtnsTxt;
+var tickCounter = 0;
+window.flashUselessBtnsTxt = false;
 window.page_init = function(){
-    //tick();
-    //setInterval(tick, 1000); //updates per 1000ms i.e. 1s
+    star1=document.getElementById("star1");
+    star3=document.getElementById("star3");
+    uselessBtnsTxt=document.getElementById("uselessBtnsTxt");
+    tick();
+    setInterval(tick, 500); //updates per 1000ms i.e. 1s
     guestbook_refresh();
     var now = new Date();
     document.getElementById("today").innerHTML = utils.numToDay(now.getDay()) + ", " + now.getDate() 
@@ -19,6 +25,21 @@ window.page_init = function(){
 
 window.page_resize = function(){
     
+}
+
+function tick(){
+    tickCounter++;
+    if(tickCounter>=25200){tick=0;}
+    if(tickCounter%3==0){
+        star1.innerHTML = star1.innerHTML=="✦"?"✧":"✦";
+        //star2.innerHTML = star2.innerHTML=="★"?"⚝":"★";
+        star3.innerHTML = star1.innerHTML;    
+    }
+    if(flashUselessBtnsTxt){
+        uselessBtnsTxt.style.color='red';
+        uselessBtnsTxt.style.fontWeight = uselessBtnsTxt.style.fontWeight==700?400:700; 
+    }
+
 }
 
 window.updateCursorImg = function(){
