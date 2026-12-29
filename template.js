@@ -31,6 +31,7 @@ var headerHeight = 0;
 var footerHeight = 0;
 
 function template_init(){
+    document.getElementById("templateFooterYr").textContent = (new Date()).getFullYear();
     window.setCursor = setCursor;
     window.setNextCursor = setNextCursor;
     window.setTheme = setTheme;

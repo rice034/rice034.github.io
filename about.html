@@ -52,8 +52,11 @@
     &emsp;☞ <a href="/help.html"> Help and FAQ</a> <br>
     <br>
     <p> P.S. Stilton Blue cheese is yummy</p>
-    <span> <img src="/imgs/logo.png"> Site created by Maurice, 2026. Enjoy your stay! <img src="/favicon.ico"> <img src="/favicon.ico"></span>
+    <span> <img src="/imgs/logo.png"> Site created by Maurice, 2026-<span id="year"></span>. Enjoy your stay! <img src="/favicon.ico"> <img src="/favicon.ico"></span>
 </template>
 <script type="module" src = "/template.js"> </script>
+<script type="module">
+    window.page_init = function(){document.getElementById("year").textContent=(new Date()).getFullYear();}
+</script>
 </body>
 </html>
