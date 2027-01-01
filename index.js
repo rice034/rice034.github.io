@@ -21,6 +21,12 @@ window.page_init = function(){
         console.log("x");
         document.getElementById("browseWithComputer").hidden = true;
     }
+    utils.xhr_fetch("/lastUpdated.txt", function(err, txt){
+        if(err){return;}
+        var datetime = new Date(txt.trim().replace(/^\uFEFF/, "")); 
+        console.log(txt);
+        document.getElementById("websiteLastUpdated").innerHTML = datetime.getDate() + "<sup>" + utils.cardinalSuffix(datetime.getDate()) + "</sup> " + utils.numToMonth(datetime.getMonth()+1,true) + ", " + (1900+datetime.getYear());
+    });
 }
 
 window.page_resize = function(){

@@ -9,12 +9,13 @@
 <body>
 <div id="sharedLayout" style="margin:0; padding:0;"> </div>
 <template id="pageTemplate" style="margin:0; padding:0;">
-    <div style="background:cyan; width:100%; height:100%; margin:0; padding:0; position:relative;">
-    <div id="waves">
+    <div id="background">
+        <div id="waves"></div>
+        <div id="controlPanel">
 
+        </div>
     </div>
     </div>
-
 </template>
 
 <script type="module">
@@ -24,6 +25,12 @@
 <script type="module" src = "/template.js"> </script>
 <script type="module" src = "./fishtank.js"> </script>
 <style>
+    #background{
+        background:cyan; 
+        width:100%; height:100%; 
+        margin:0; padding:0; 
+        position:relative;
+    }
     #waves{
         position: absolute; top: 0px; left:0px;
         width:100%; height:100%; padding:0; margin:0;
@@ -32,6 +39,14 @@
         background-repeat:repeat;
         mix-blend-mode: screen;
         opacity: .4;
+        z-index: 1022;
+    }
+    #controlPanel{
+        z-index: 1023;
+        position: sticky; left:100%; top: .5em;
+        width:5em; height:5em;
+        border: 1px solid black;
+        transform: translate(-.5em, 0%);
     }
     html, body, #pageContent, .pageContent{
         padding:0; margin:0;

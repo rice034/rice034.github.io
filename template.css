@@ -238,6 +238,10 @@ a:visited{
     color: var(--a-clicked);
 }
 
+.underlineWhenHovered:hover{
+    text-decoration: underline;
+}
+
 button{
     background-color: var(--bg-colour1);
     color: var(--colour-white);
